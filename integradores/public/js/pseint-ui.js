@@ -82,16 +82,24 @@
 
       const tabsHtml = exercises.map((item, idx) => {
         const res = evalCache[item.id];
+        const label = exercises.length === 1 ? 'Consigna Práctica Aleatoria' : `Práctica ${idx + 1}`;
         const pill = res ? `<span class="mini-score">${res.score}/${item.weight}%</span>` : `<span class="mini-score muted">${item.weight}%</span>`;
         return `<button type="button" class="ide-tab ${idx === activeIdx ? 'active' : ''}" data-idx="${idx}">
-          <span>Práctica ${idx + 1}</span>
+          <span>${label}</span>
           ${pill}
         </button>`;
       }).join('');
 
-      const constructsBadges = (ex.requiredConstructs || [])
-        .map((c) => `<span class="construct-pill">${escapeHtml(c.toUpperCase())}</span>`)
-        .join('');
+      const familyLabel = ex.requiredFamily === 'secuencial'
+        ? 'ESTRUCTURA SECUENCIAL'
+        : ex.requiredFamily === 'selectiva'
+          ? 'ESTRUCTURAS SELECTIVAS (SIMPLE / DOBLE / MÚLTIPLE)'
+          : ex.requiredFamily === 'repetitiva'
+            ? 'ESTRUCTURAS REPETITIVAS (PARA / MIENTRAS / REPETIR)'
+            : '';
+      const constructsBadges = familyLabel
+        ? `<span class="construct-pill">${escapeHtml(familyLabel)}</span><span class="construct-pill">LÓGICA LIBRE → RESULTADO VERIFICADO</span>`
+        : (ex.requiredConstructs || []).map((c) => `<span class="construct-pill">${escapeHtml(c.toUpperCase())}</span>`).join('');
 
       const commandsHtml = PSEINT_SNIPPETS.map(
         (s, idx) => `<button type="button" class="cmd-btn" data-snippet="${idx}" title="${escapeHtml(s.title)}">${escapeHtml(s.label)}</button>`
@@ -113,7 +121,7 @@
                 <span class="topic-badge">${escapeHtml(ex.topic || 'PRÁCTICA PSEINT')}</span>
                 <h3>${escapeHtml(ex.title)}</h3>
               </div>
-              <span class="weight-pill">Valor: ${Number(ex.weight || 25)}% de la nota final</span>
+              <span class="weight-pill">Valor: ${Number(ex.weight || 50)}% de la nota final</span>
             </div>
             <p class="prompt-text">${escapeHtml(ex.prompt).replace(/\n/g, '<br>')}</p>
             ${constructsBadges ? `<div class="constructs-row"><span class="constructs-label">Estructuras evaluadas:</span> ${constructsBadges}</div>` : ''}
@@ -122,7 +130,7 @@
           <div class="pseint-toolbar">
             <div class="toolbar-left">
               <button type="button" class="btn-ide btn-run" id="pseintRunBtn">▶ Ejecutar</button>
-              <button type="button" class="btn-ide btn-eval" id="pseintEvalBtn">✓ Evaluar Práctica (${Number(ex.weight || 25)}%)</button>
+              <button type="button" class="btn-ide btn-eval" id="pseintEvalBtn">✓ Evaluar Práctica (${Number(ex.weight || 50)}%)</button>
               <button type="button" class="btn-ide btn-ghost" id="pseintLoadSampleBtn">⇣ Cargar datos de prueba</button>
               <button type="button" class="btn-ide btn-ghost" id="pseintResetBtn">↺ Plantilla</button>
             </div>

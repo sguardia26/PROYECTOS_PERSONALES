@@ -1672,6 +1672,160 @@ button:active {
   gap: 12px;
 }
 
+/* ==================== UML & DER DIAGRAM BUILDER ==================== */
+.diagram-subtabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.diagram-controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.builder-box {
+  background: #fdfbf4;
+  border: 1px solid var(--cen-border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.builder-box label {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--cen-dark-900);
+  margin-bottom: 8px;
+}
+
+.inline-builder-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.inline-builder-row input[type="text"],
+.inline-builder-row select {
+  flex: 1;
+  min-width: 140px;
+  padding: 8px 11px;
+  border: 1.5px solid #d5cab0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  background: #ffffff;
+}
+
+.chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.diagram-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--cen-dark-900);
+  color: var(--cen-gold-300);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.diagram-chip.gold {
+  background: var(--cen-gold-200);
+  color: var(--cen-dark-950);
+  border: 1px solid #d7c86d;
+}
+
+.diagram-chip.soft {
+  background: #f3ede0;
+  color: var(--cen-dark-900);
+  border: 1px solid #dfd3b5;
+}
+
+.chip-del {
+  background: transparent;
+  color: inherit;
+  font-weight: 800;
+  padding: 0 3px;
+  font-size: 0.95rem;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+.chip-del:hover {
+  opacity: 1;
+}
+
+.der-entities-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.der-entity-editor {
+  background: #ffffff;
+  border: 1.5px solid var(--cen-dark-800);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.der-ent-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cen-dark-900);
+  margin: 0 !important;
+}
+
+.svg-canvas-box {
+  margin-top: 16px;
+  border: 1.5px solid var(--cen-border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fffdf6;
+}
+
+.svg-canvas-title {
+  background: var(--cen-dark-900);
+  color: var(--cen-gold-300);
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.diagram-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 820px) {
+  .diagram-controls-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==================== RESULT VIEW ==================== */
 .result-container {
   padding: 36px 20px 64px;

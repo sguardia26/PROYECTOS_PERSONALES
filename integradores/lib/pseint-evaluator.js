@@ -328,7 +328,11 @@
         while (pos < lines.length && !/^fin\s*segun\b/i.test(lines[pos].norm)) {
           const cur = lines[pos];
           if (/^de\s+otro\s+modo\s*:?/i.test(cur.norm)) {
+            const inlineDefault = cur.text.replace(/^de\s+otro\s+modo\s*:?\s*/i, '').trim();
             pos++;
+            if (inlineDefault) {
+              lines.splice(pos, 0, { num: cur.num, text: inlineDefault, norm: stripAccents(inlineDefault).toLowerCase() });
+            }
             defaultBranch = parseStatements((l) => /^fin\s*segun\b/i.test(l.norm));
           } else {
             const colonIdx = cur.text.indexOf(':');
@@ -1001,9 +1005,14 @@
       definir: /\bdefinir\b/.test(clean),
       leer: /\bleer\b/.test(clean),
       escribir: /\b(escribir|imprimir|mostrar)\b/.test(clean),
+      assign: /(<-|=)/.test(clean),
+      calc: /[\+\-\*\/]/.test(clean),
       si: /\bsi\b/.test(clean) && /\bentonces\b/.test(clean),
       sino: /\bsino\b/.test(clean),
+      segun: /\bsegun\b/.test(clean) && /\bhacer\b/.test(clean),
+      selectiva: (/\bsi\b/.test(clean) && /\bentonces\b/.test(clean)) || (/\bsegun\b/.test(clean) && /\bhacer\b/.test(clean)),
       loop: /\b(para|mientras|repetir)\b/.test(clean),
+      repetitiva: /\b(para|mientras|repetir)\b/.test(clean),
       dimension: /\bdimension\b/.test(clean),
       funcion: /\b(funcion|subproceso|subalgoritmo)\b/.test(clean)
     };
@@ -1013,8 +1022,61 @@
     return stripAccents(String(text || '')).toLowerCase().replace(/\s+/g, ' ').trim();
   }
 
+  function extractNumbers(text) {
+    const cleaned = String(text || '').replace(/(\d),(\d)/g, '$1.$2');
+    const matches = cleaned.match(/-?\d+(?:\.\d+)?/g);
+    return matches ? matches.map(Number).filter((n) => !Number.isNaN(n)) : [];
+  }
+
+  function hasNumberApprox(numbers, expected, tol = 0.05) {
+    return numbers.some((n) => Math.abs(n - expected) <= tol);
+  }
+
+  function evaluateTestCase(execRes, tc) {
+    if (!execRes.ok) {
+      return { passed: false, partialRatio: 0 };
+    }
+    const normOut = normalizeForMatch(execRes.outputText);
+    const nums = extractNumbers(execRes.outputText);
+
+    let checks = 0;
+    let hits = 0;
+
+    if (Array.isArray(tc.expectedNumbers) && tc.expectedNumbers.length > 0) {
+      for (const expNum of tc.expectedNumbers) {
+        checks++;
+        if (hasNumberApprox(nums, Number(expNum), tc.tolerance || 0.05)) hits++;
+      }
+    }
+
+    if (Array.isArray(tc.expectedContains) && tc.expectedContains.length > 0) {
+      for (const expStr of tc.expectedContains) {
+        checks++;
+        if (normOut.includes(normalizeForMatch(expStr))) hits++;
+      }
+    }
+
+    let forbiddenHit = false;
+    if (Array.isArray(tc.expectedNotContains) && tc.expectedNotContains.length > 0) {
+      for (const forb of tc.expectedNotContains) {
+        if (normOut.includes(normalizeForMatch(forb))) {
+          forbiddenHit = true;
+          break;
+        }
+      }
+    }
+
+    if (checks === 0) {
+      return { passed: !forbiddenHit && normOut.length > 0, partialRatio: !forbiddenHit && normOut.length > 0 ? 1 : 0 };
+    }
+
+    const passed = !forbiddenHit && hits === checks;
+    const partialRatio = forbiddenHit ? Math.max(0, (hits / checks) * 0.5) : hits / checks;
+    return { passed, partialRatio };
+  }
+
   function gradeExercise(source, exercise) {
-    const weight = Number(exercise.weight || 25);
+    const weight = Number(exercise.weight || 50);
     const trimmed = String(source || '').trim();
     const starterTrimmed = String(exercise.starterCode || '').trim();
 
@@ -1025,12 +1087,11 @@
         weight,
         score: 0,
         syntaxOk: false,
-        constructsMatched: 0,
-        constructsTotal: (exercise.requiredConstructs || []).length,
+        structureOk: false,
         passedTests: 0,
         totalTests: (exercise.testCases || []).length,
         testResults: [],
-        feedback: 'No se completó código funcional para esta práctica.'
+        feedback: 'No se desarrolló código para esta práctica.'
       };
     }
 
@@ -1044,21 +1105,55 @@
       syntaxError = err.message;
     }
 
-    // 2. Check required constructs
+    // 2. Flexible logical development analysis (respects any valid coding style!)
     const detected = detectConstructs(trimmed);
-    const req = exercise.requiredConstructs || [];
-    let constructsMatched = 0;
-    const missingConstructs = [];
-    for (const c of req) {
-      if (detected[c]) constructsMatched++;
-      else missingConstructs.push(c.toUpperCase());
-    }
-    const constructRatio = req.length > 0 ? constructsMatched / req.length : 1;
+    const family = exercise.requiredFamily || exercise.structureType || '';
 
-    // 3. Execute test cases
+    let devPoints = 0;
+    let devTotal = 3; // entrada (leer), proceso (assign/calc/control), salida (escribir)
+    if (detected.leer) devPoints += 1;
+    if (detected.escribir) devPoints += 1;
+    if (detected.assign || detected.calc) devPoints += 1;
+
+    let structureOk = true;
+    let structureNote = '';
+    if (family === 'selectiva') {
+      devTotal += 1;
+      if (detected.selectiva) devPoints += 1;
+      else {
+        structureOk = false;
+        structureNote = 'Se esperaba una estructura selectiva (Si-Entonces / SiNo / Segun).';
+      }
+    } else if (family === 'repetitiva') {
+      devTotal += 1;
+      if (detected.repetitiva) devPoints += 1;
+      else {
+        structureOk = false;
+        structureNote = 'Se esperaba una estructura repetitiva (Para / Mientras / Repetir).';
+      }
+    } else if (family === 'secuencial') {
+      // Secuencial accepts any linear sequence of Leer -> cálculos -> Escribir
+      structureOk = detected.leer && detected.escribir;
+      if (!structureOk) structureNote = 'Incluye lectura de datos (Leer) y salida de resultados (Escribir).';
+    }
+
+    // Support legacy requiredConstructs if teacher creates custom exercise in admin
+    if (Array.isArray(exercise.requiredConstructs) && exercise.requiredConstructs.length > 0) {
+      let matched = 0;
+      for (const c of exercise.requiredConstructs) {
+        if (detected[c]) matched++;
+      }
+      devPoints += matched;
+      devTotal += exercise.requiredConstructs.length;
+    }
+
+    const devRatio = Math.min(1, devPoints / Math.max(1, devTotal));
+
+    // 3. Execute test cases flexibly (outcome-driven regardless of variable names/style)
     const testCases = exercise.testCases || [];
     const testResults = [];
     let passedTests = 0;
+    let accumulatedTestRatio = 0;
 
     for (const tc of testCases) {
       if (!syntaxOk) {
@@ -1072,57 +1167,47 @@
       }
 
       const execRes = run(trimmed, tc.inputs || []);
-      const normOut = normalizeForMatch(execRes.outputText);
-      let passed = execRes.ok;
+      const evalTc = evaluateTestCase(execRes, tc);
+      if (evalTc.passed) passedTests++;
+      accumulatedTestRatio += evalTc.partialRatio;
 
-      if (passed && Array.isArray(tc.expectedContains)) {
-        for (const expected of tc.expectedContains) {
-          const normExp = normalizeForMatch(expected);
-          // Match exact token or substring
-          if (!normOut.includes(normExp)) {
-            passed = false;
-            break;
-          }
-        }
-      }
-      if (passed && Array.isArray(tc.expectedNotContains)) {
-        for (const forbidden of tc.expectedNotContains) {
-          if (normOut.includes(normalizeForMatch(forbidden))) {
-            passed = false;
-            break;
-          }
-        }
-      }
-
-      if (passed) passedTests++;
       testResults.push({
         description: tc.description,
-        passed,
+        passed: evalTc.passed,
         output: execRes.outputText,
         error: execRes.error
       });
     }
 
-    const testRatio = testCases.length > 0 ? passedTests / testCases.length : (syntaxOk ? 1 : 0);
+    const testRatio = testCases.length > 0 ? accumulatedTestRatio / testCases.length : (syntaxOk ? 1 : 0);
 
-    // Scoring breakdown:
-    // - 20% valid syntax
-    // - 20% required structures used
-    // - 60% automated test cases passed
+    // Fair progressive grading:
+    // - If syntax is valid AND all test cases pass AND structure family matches -> 100% of weight (50%)
+    // - Otherwise sum progressive credit: 15% syntax + 15% logical development + 70% test results
+    // - Even with a small syntax error, give up to 25% of weight for logical development written!
     let score = 0;
-    if (syntaxOk) {
-      score = weight * (0.20 + 0.20 * constructRatio + 0.60 * testRatio);
+    if (syntaxOk && testCases.length > 0 && passedTests === testCases.length && structureOk) {
+      score = weight;
+    } else if (syntaxOk) {
+      const structureFactor = structureOk ? 1 : 0.78;
+      score = weight * (0.15 + 0.15 * devRatio + 0.70 * testRatio) * structureFactor;
     } else {
-      // Partial credit only for effort/structures if syntax has minor error (max 15% of exercise weight)
-      score = weight * (0.15 * constructRatio);
+      // Partial credit for logical planteo written despite syntax error
+      score = weight * (0.25 * devRatio);
     }
-    score = Math.round(score * 100) / 100;
+
+    score = Math.min(weight, Math.max(0, Math.round(score * 100) / 100));
 
     const notes = [];
-    if (!syntaxOk) notes.push(`Error de sintaxis: ${syntaxError}`);
-    else notes.push('Sintaxis PSeInt válida.');
-    if (missingConstructs.length) notes.push(`Estructuras faltantes: ${missingConstructs.join(', ')}.`);
-    notes.push(`Pruebas superadas: ${passedTests}/${testCases.length}.`);
+    if (!syntaxOk) {
+      notes.push(`Error de sintaxis (${syntaxError}), se reconoce avance parcial por el planteo lógico.`);
+    } else if (passedTests === testCases.length && structureOk) {
+      notes.push('¡Excelente! Solución lógica válida y todos los resultados esperados coinciden.');
+    } else {
+      notes.push('Sintaxis PSeInt válida.');
+    }
+    if (structureNote) notes.push(structureNote);
+    notes.push(`Casos de prueba superados: ${passedTests}/${testCases.length}.`);
 
     return {
       exerciseId: exercise.id,
@@ -1131,9 +1216,8 @@
       score,
       syntaxOk,
       syntaxError,
-      constructsMatched,
-      constructsTotal: req.length,
-      missingConstructs,
+      structureOk,
+      devRatio: Math.round(devRatio * 100),
       passedTests,
       totalTests: testCases.length,
       testResults,

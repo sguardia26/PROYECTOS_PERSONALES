@@ -129,7 +129,7 @@
           <form id="studentRegisterForm" class="styled-form">
             <div class="form-group">
               <label for="stuFullName">APELLIDO Y NOMBRE *</label>
-              <input type="text" id="stuFullName" required maxlength="120" placeholder="Ej: Pérez, Juan Ignacio" autocomplete="name" />
+              <input type="text" id="stuFullName" name="student_full_name_cen" required maxlength="120" placeholder="Ej: Pérez, Juan Ignacio" autocomplete="off" />
             </div>
 
             <div class="form-row-2">
@@ -148,12 +148,9 @@
               <div class="form-group">
                 <label for="stuDivision">DIVISIÓN *</label>
                 <select id="stuDivision" required>
-                  <option value="">Seleccionar...</option>
-                  <option value="A">División A</option>
-                  <option value="B">División B</option>
-                  <option value="C">División C</option>
-                  <option value="D">División D</option>
-                  <option value="Única">División Única</option>
+                  <option value="">Seleccionar División...</option>
+                  <option value="1° DIV.">1° DIV.</option>
+                  <option value="2° DIV.">2° DIV.</option>
                 </select>
               </div>
             </div>

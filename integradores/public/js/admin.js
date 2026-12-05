@@ -130,7 +130,7 @@
       <div class="admin-nav-tabs">
         <button type="button" class="admin-tab-btn ${adminState.activeTab === 'submissions' ? 'active' : ''}" data-tab="submissions">📋 Exámenes y Calificaciones (${d.submissions.length})</button>
         <button type="button" class="admin-tab-btn ${adminState.activeTab === 'questions' ? 'active' : ''}" data-tab="questions">📝 Banco de Preguntas Teóricas</button>
-        <button type="button" class="admin-tab-btn ${adminState.activeTab === 'practice' ? 'active' : ''}" data-tab="practice">💻 Consignas Prácticas (PSeInt / SQL)</button>
+        <button type="button" class="admin-tab-btn ${adminState.activeTab === 'practice' ? 'active' : ''}" data-tab="practice">💻 Banco Práctico Aleatorio (PSeInt / UML-DER)</button>
         <button type="button" class="admin-tab-btn ${adminState.activeTab === 'config' ? 'active' : ''}" data-tab="config">⚙ Asignaturas y Ciberseguridad</button>
       </div>
 
@@ -187,7 +187,7 @@
         <tr>
           <td>
             <strong>${escapeHtml(sub.student?.fullName)}</strong><br />
-            <small style="color:#65524e">${escapeHtml(sub.student?.year)} "${escapeHtml(sub.student?.division)}" · <code>${escapeHtml(sub.verificationCode)}</code></small>
+            <small style="color:#65524e">${escapeHtml(sub.student?.year)} · ${escapeHtml(sub.student?.division)} · <code>${escapeHtml(sub.verificationCode)}</code></small>
           </td>
           <td><span class="topic-badge">${escapeHtml(sub.subjectCode || sub.subjectId)}</span><br /><small>${escapeHtml(sub.subjectName)}</small></td>
           <td>${Number(sub.theory?.percentage || 0).toFixed(2)}%</td>
@@ -321,11 +321,8 @@
           <div class="form-group">
             <label>División</label>
             <select id="msDiv" required>
-              <option value="A">A</option>
-              <option value="B">B</option>
-              <option value="C">C</option>
-              <option value="D">D</option>
-              <option value="Única">Única</option>
+              <option value="1° DIV.">1° DIV.</option>
+              <option value="2° DIV.">2° DIV.</option>
             </select>
           </div>
         </div>
@@ -395,9 +392,19 @@
         <div class="der-item-card" style="margin-bottom:12px">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
             <strong>${escapeHtml(pd.title || pd.exerciseId)}</strong>
-            <span class="pts-chip">${Number(pd.score || 0).toFixed(2)}% / ${Number(pd.weight || 25)}%</span>
+            <span class="pts-chip">${Number(pd.score || 0).toFixed(2)}% / ${Number(pd.weight || 50)}%</span>
           </div>
           <p style="margin:0 0 8px;font-size:0.84rem;color:#65524e">${escapeHtml(pd.feedback || '')}</p>
+          ${pd.diagramData ? `
+            <div class="svg-canvas-box" style="margin-bottom:10px">
+              <div class="svg-canvas-title">Diagrama de Casos de Uso entregado por el estudiante</div>
+              ${global.GestionLabUI.renderUseCaseSvg(pd.diagramData.useCaseDiagram, pd.title)}
+            </div>
+            <div class="svg-canvas-box">
+              <div class="svg-canvas-title">Diagrama Entidad-Relación (DER) entregado por el estudiante</div>
+              ${global.GestionLabUI.renderDerSvg(pd.diagramData.derDiagram)}
+            </div>
+          ` : ''}
           ${pd.code ? `
             <pre class="code-preview">${escapeHtml(pd.code)}</pre>
             <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -779,7 +786,7 @@
           </div>
           <div class="form-group">
             <label>Peso en la Nota Final (%)</label>
-            <input type="number" id="pfWeight" min="5" max="50" value="${existing?.weight || 25}" required />
+            <input type="number" id="pfWeight" min="5" max="50" value="${existing?.weight || 50}" required />
           </div>
         </div>
         <div class="form-group">

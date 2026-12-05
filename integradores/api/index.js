@@ -63,7 +63,122 @@ function sanitizeText(str, maxLen = 4000) {
   return String(str ?? '').trim().slice(0, maxLen);
 }
 
-function gradeTheory(questions, answers, theoryWeight = 50) {
+function shuffleCrypto(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = crypto.randomInt(0, i + 1);
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function selectRandomTheoryQuestions(pool, targetCount = 20) {
+  if (!Array.isArray(pool) || pool.length <= targetCount) {
+    return shuffleCrypto(pool || []);
+  }
+  const singles = shuffleCrypto(pool.filter((q) => q.type === 'single'));
+  const multiples = shuffleCrypto(pool.filter((q) => q.type === 'multiple'));
+  const opens = shuffleCrypto(pool.filter((q) => q.type === 'open'));
+
+  const desiredOpen = Math.min(opens.length, 4);
+  const desiredMulti = Math.min(multiples.length, 6);
+  const desiredSingle = Math.min(singles.length, targetCount - desiredOpen - desiredMulti);
+
+  const chosen = [
+    ...singles.slice(0, desiredSingle),
+    ...multiples.slice(0, desiredMulti),
+    ...opens.slice(0, desiredOpen)
+  ];
+
+  // Fill remainder randomly if any bucket was short
+  if (chosen.length < targetCount) {
+    const chosenIds = new Set(chosen.map((q) => q.id));
+    const remaining = shuffleCrypto(pool.filter((q) => !chosenIds.has(q.id)));
+    chosen.push(...remaining.slice(0, targetCount - chosen.length));
+  }
+
+  return shuffleCrypto(chosen);
+}
+
+function evaluateOpenCriticalThinking(q, rawAnswer) {
+  const maxPts = Number(q.points || 2.5);
+  const text = sanitizeText(rawAnswer, 5000);
+  if (!text) {
+    return { earned: 0, status: 'unanswered', feedback: 'Sin respuesta.' };
+  }
+
+  const norm = stripAccents(text).toLowerCase();
+  const words = norm.split(/[^a-z0-9]+/).filter((w) => w.length >= 2);
+  const wordCount = words.length;
+
+  // Argumentative / critical-thinking connectors
+  const reasoningMarkers = [
+    'porque', 'ya que', 'permite', 'sirve para', 'sirve', 'consiste', 'significa',
+    'ejemplo', 'por ejemplo', 'diferencia', 'mientras que', 'en cambio', 'ayuda',
+    'evita', 'garantiza', 'utiliza', 'necesita', 'mediante', 'para que', 'es decir',
+    'cuando', 'entonces', 'siempre', 'permite que', 'funciona', 'objetivo'
+  ];
+  const hasReasoning = reasoningMarkers.some((m) => norm.includes(m));
+
+  // Evaluate semantic concept groups (rewards synonyms & own-words technical understanding)
+  const groups = Array.isArray(q.conceptGroups) && q.conceptGroups.length > 0 ? q.conceptGroups : null;
+  let conceptRatio = 0;
+  let matchedGroups = 0;
+
+  if (groups) {
+    for (const grp of groups) {
+      const hit = grp.some((term) => norm.includes(stripAccents(term).toLowerCase()));
+      if (hit) matchedGroups++;
+    }
+    conceptRatio = matchedGroups / groups.length;
+  } else {
+    const kws = Array.isArray(q.keywords) ? q.keywords : [];
+    let kwHits = 0;
+    for (const kw of kws) {
+      if (norm.includes(stripAccents(kw).toLowerCase())) kwHits++;
+    }
+    const target = Math.max(1, Math.min(3, kws.length));
+    conceptRatio = Math.min(1, kwHits / target);
+    matchedGroups = kwHits;
+  }
+
+  // Critical thinking & technical approximation scoring:
+  // If student covers most concepts OR explains coherently with reasoning approaching the definition -> VALID!
+  let finalRatio = 0;
+  let status = 'auto-low';
+  let feedback = '';
+
+  if (conceptRatio >= 0.65 && wordCount >= 8) {
+    finalRatio = 1; // Full credit: valid answer demonstrating technical understanding!
+    status = 'correct';
+    feedback = 'Válida — Argumentación sólida y acercamiento técnico demostrado (pensamiento crítico).';
+  } else if (conceptRatio >= 0.5 && (hasReasoning || wordCount >= 12)) {
+    finalRatio = 0.9;
+    status = 'correct';
+    feedback = 'Válida — Buen criterio y aproximación a la definición técnica.';
+  } else if (conceptRatio >= 0.33 && wordCount >= 6) {
+    finalRatio = hasReasoning ? 0.75 : 0.6;
+    status = 'partial';
+    feedback = 'Acercamiento conceptual parcial válido; puede completarse con mayor detalle técnico.';
+  } else if (wordCount >= 14 && hasReasoning && matchedGroups >= 1) {
+    finalRatio = 0.6;
+    status = 'partial';
+    feedback = 'Argumentación con pensamiento crítico detectada; revisable por el docente.';
+  } else if (matchedGroups >= 1) {
+    finalRatio = 0.4;
+    status = 'partial';
+    feedback = 'Respuesta breve con idea relacionada; revisable por el docente.';
+  } else {
+    finalRatio = 0;
+    status = 'incorrect';
+    feedback = 'No se identificaron argumentos alineados a la consigna (revisable por el docente).';
+  }
+
+  const earned = Math.round(maxPts * finalRatio * 100) / 100;
+  return { earned, status, feedback };
+}
+
+function gradeTheory(questions, answers, theoryWeight = 50, optionOrders = null) {
   const safeAnswers = answers && typeof answers === 'object' ? answers : {};
   const totalRawPoints = questions.reduce((acc, q) => acc + Number(q.points || 2.5), 0) || 1;
   let earnedRaw = 0;
@@ -74,14 +189,18 @@ function gradeTheory(questions, answers, theoryWeight = 50) {
   for (const q of questions) {
     const maxPts = Number(q.points || 2.5);
     const ans = safeAnswers[q.id];
+    const order = optionOrders && Array.isArray(optionOrders[q.id]) ? optionOrders[q.id] : null;
+    // Helper to map student's displayed option index back to original index
+    const mapToOriginal = (dispIdx) => (order && order[dispIdx] !== undefined ? order[dispIdx] : dispIdx);
+
     let earned = 0;
     let status = 'incorrect';
     let feedback = '';
 
     if (q.type === 'single') {
-      const correctIdx = Array.isArray(q.correctAnswers) ? q.correctAnswers[0] : 0;
-      const selected = ans !== undefined && ans !== null && ans !== '' ? Number(ans) : null;
-      if (selected !== null && selected === Number(correctIdx)) {
+      const correctIdx = Array.isArray(q.correctAnswers) ? Number(q.correctAnswers[0]) : 0;
+      const selected = ans !== undefined && ans !== null && ans !== '' ? mapToOriginal(Number(ans)) : null;
+      if (selected !== null && selected === correctIdx) {
         earned = maxPts;
         status = 'correct';
         correctCount++;
@@ -90,7 +209,7 @@ function gradeTheory(questions, answers, theoryWeight = 50) {
       }
     } else if (q.type === 'multiple') {
       const correctSet = new Set((q.correctAnswers || []).map(Number));
-      const selectedArr = Array.isArray(ans) ? [...new Set(ans.map(Number))] : [];
+      const selectedArr = Array.isArray(ans) ? [...new Set(ans.map((v) => mapToOriginal(Number(v))))] : [];
       if (selectedArr.length === 0) {
         status = 'unanswered';
       } else {
@@ -110,31 +229,12 @@ function gradeTheory(questions, answers, theoryWeight = 50) {
         }
       }
     } else if (q.type === 'open') {
-      const text = sanitizeText(ans, 5000);
       openPendingReview++;
-      if (!text) {
-        status = 'unanswered';
-        feedback = 'Sin respuesta.';
-      } else {
-        const norm = stripAccents(text).toLowerCase();
-        const kws = Array.isArray(q.keywords) ? q.keywords : [];
-        let matched = 0;
-        for (const kw of kws) {
-          if (norm.includes(stripAccents(kw).toLowerCase())) matched++;
-        }
-        const wordCount = text.split(/\s+/).filter(Boolean).length;
-        let ratio = 0;
-        if (kws.length > 0) {
-          const targetMatches = Math.min(3, kws.length);
-          ratio = Math.min(1, matched / targetMatches);
-          if (wordCount < 6) ratio = Math.min(ratio, 0.4);
-        } else {
-          ratio = wordCount >= 10 ? 0.8 : 0.4;
-        }
-        earned = Math.round(maxPts * ratio * 100) / 100;
-        status = ratio >= 0.8 ? 'auto-high' : ratio >= 0.4 ? 'auto-partial' : 'auto-low';
-        feedback = `Evaluación preliminar automática (${matched} conceptos clave detectados). Revisable por el docente.`;
-      }
+      const openEval = evaluateOpenCriticalThinking(q, ans);
+      earned = openEval.earned;
+      status = openEval.status;
+      feedback = openEval.feedback;
+      if (status === 'correct') correctCount++;
     }
 
     earnedRaw += earned;
@@ -167,19 +267,22 @@ function gradeTheory(questions, answers, theoryWeight = 50) {
 function gradePractice(subject, practiceExercises, practiceAnswers, practiceWeight = 50) {
   const safeAnswers = practiceAnswers && typeof practiceAnswers === 'object' ? practiceAnswers : {};
   const exercises = Array.isArray(practiceExercises) ? practiceExercises : [];
-  const totalWeight = exercises.reduce((acc, ex) => acc + Number(ex.weight || 25), 0) || practiceWeight;
+  const totalWeight = exercises.reduce((acc, ex) => acc + Number(ex.weight || 50), 0) || practiceWeight;
 
-  if (subject.practiceType === 'gestion-sql') {
+  if (subject.practiceType === 'gestion-diagram' || subject.practiceType === 'gestion-sql') {
     const res = GestionLabEngine.gradeGestionPractice(safeAnswers, exercises);
     const scaled = Math.min(practiceWeight, Math.round((res.totalScore / totalWeight) * practiceWeight * 100) / 100);
     return {
       percentage: scaled,
       maxPercentage: practiceWeight,
-      details: res.details
+      details: res.details.map((d) => ({
+        ...d,
+        diagramData: safeAnswers[d.exerciseId] || null
+      }))
     };
   }
 
-  // PSeInt evaluation
+  // PSeInt flexible logical evaluation
   const details = [];
   let sumScore = 0;
   for (const ex of exercises) {
@@ -244,6 +347,7 @@ function stripSensitiveQuestionFields(q) {
   const clone = { ...q };
   delete clone.correctAnswers;
   delete clone.keywords;
+  delete clone.conceptGroups;
   delete clone.rubric;
   return clone;
 }
@@ -251,6 +355,7 @@ function stripSensitiveQuestionFields(q) {
 function stripSensitivePracticeFields(p) {
   const clone = { ...p };
   delete clone.solutionHint;
+  delete clone.expected;
   if (Array.isArray(clone.tasks)) {
     clone.tasks = clone.tasks.map((t) => {
       const tc = { ...t };
@@ -307,8 +412,10 @@ async function handler(req, res) {
         ...s,
         requiresCode: Boolean(s.accessCode && s.accessCode.trim()),
         accessCode: undefined,
-        theoryCount: (questions.theory?.[s.id] || []).length,
-        practiceCount: (questions.practice?.[s.id] || []).length
+        theoryCount: Math.min(Number(s.theoryQuestionsCount || 20), (questions.theory?.[s.id] || []).length),
+        theoryPoolCount: (questions.theory?.[s.id] || []).length,
+        practiceCount: Number(s.practiceExercisesCount || 1),
+        practicePoolCount: (questions.practice?.[s.id] || []).length
       }));
       return sendJson(res, 200, {
         config: safeConfig,
@@ -342,8 +449,34 @@ async function handler(req, res) {
 
       const config = store.readJson('config.json');
       const questionsDb = store.readJson('questions.json');
-      const theoryQuestions = (questionsDb.theory?.[subjectId] || []).map(stripSensitiveQuestionFields);
-      const practiceExercises = (questionsDb.practice?.[subjectId] || []).map(stripSensitivePracticeFields);
+      const fullTheoryPool = questionsDb.theory?.[subjectId] || [];
+      const fullPracticePool = questionsDb.practice?.[subjectId] || [];
+
+      // Select 20 completely random theory questions + shuffle their options per student!
+      const targetTheoryCount = Math.min(Number(subject.theoryQuestionsCount || 20), fullTheoryPool.length);
+      const pickedTheory = selectRandomTheoryQuestions(fullTheoryPool, targetTheoryCount);
+      const assignedQuestionIds = pickedTheory.map((q) => q.id);
+      const optionOrders = {};
+
+      const theoryQuestions = pickedTheory.map((q) => {
+        const clean = stripSensitiveQuestionFields(q);
+        if ((clean.type === 'single' || clean.type === 'multiple') && Array.isArray(clean.options) && clean.options.length > 1) {
+          const indices = clean.options.map((_, i) => i);
+          const shuffled = shuffleCrypto(indices);
+          optionOrders[q.id] = shuffled;
+          clean.options = shuffled.map((origIdx) => clean.options[origIdx]);
+        }
+        return clean;
+      });
+
+      // Select 1 single RANDOM practical exercise (worth 50%) so students don't get the same one!
+      let pickedPractice = [];
+      if (fullPracticePool.length > 0) {
+        const randomPracticeIdx = crypto.randomInt(0, fullPracticePool.length);
+        pickedPractice = [fullPracticePool[randomPracticeIdx]];
+      }
+      const assignedPracticeIds = pickedPractice.map((p) => p.id);
+      const practiceExercises = pickedPractice.map(stripSensitivePracticeFields);
 
       const sessionId = `EX-${Date.now()}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
       const startedAt = new Date().toISOString();
@@ -357,7 +490,10 @@ async function handler(req, res) {
           fullName,
           year,
           division,
-          startedAt
+          startedAt,
+          assignedQuestionIds,
+          optionOrders,
+          assignedPracticeIds
         },
         (durationMinutes + 30) * 60
       );
@@ -373,8 +509,7 @@ async function handler(req, res) {
           accessCode: undefined
         },
         theoryQuestions,
-        practiceExercises,
-        sampleDb: subject.practiceType === 'gestion-sql' ? GestionLabEngine.SAMPLE_DB : null
+        practiceExercises
       });
     }
 
@@ -398,8 +533,19 @@ async function handler(req, res) {
         return sendJson(res, 400, { error: 'Faltan datos obligatorios del estudiante.' });
       }
 
-      const theoryQuestions = questionsDb.theory?.[subjectId] || [];
-      const practiceExercises = questionsDb.practice?.[subjectId] || [];
+      const allTheory = questionsDb.theory?.[subjectId] || [];
+      const allPractice = questionsDb.practice?.[subjectId] || [];
+
+      // Grade the EXACT randomized theory questions & practice exercise assigned to this student's session!
+      const assignedQIds = Array.isArray(sessionPayload?.assignedQuestionIds) ? sessionPayload.assignedQuestionIds : null;
+      const theoryQuestions = assignedQIds
+        ? assignedQIds.map((id) => allTheory.find((q) => q.id === id)).filter(Boolean)
+        : allTheory.slice(0, Number(subject.theoryQuestionsCount || 20));
+
+      const assignedPIds = Array.isArray(sessionPayload?.assignedPracticeIds) ? sessionPayload.assignedPracticeIds : null;
+      const practiceExercises = assignedPIds
+        ? assignedPIds.map((id) => allPractice.find((p) => p.id === id)).filter(Boolean)
+        : allPractice.slice(0, 1);
 
       const theoryWeight = Number(subject.theoryWeight || config.exam?.theoryWeight || 50);
       const practiceWeight = Number(subject.practiceWeight || config.exam?.practiceWeight || 50);
@@ -414,7 +560,7 @@ async function handler(req, res) {
         ? sanitizeText(security.invalidReason || `Superó el límite de ${limitSeconds} segundos fuera de la pestaña/ventana de evaluación.`, 300)
         : '';
 
-      const theoryEval = gradeTheory(theoryQuestions, body.theoryAnswers, theoryWeight);
+      const theoryEval = gradeTheory(theoryQuestions, body.theoryAnswers, theoryWeight, sessionPayload?.optionOrders || null);
       const practiceEval = gradePractice(subject, practiceExercises, body.practiceAnswers, practiceWeight);
       const outcome = computeFinalOutcome(theoryEval.percentage, practiceEval.percentage, invalidated, passingPercentage);
 

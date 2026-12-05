@@ -246,7 +246,7 @@
         doc.setFontSize(8.8);
         doc.setTextColor(40, 4, 2);
         doc.text(`${pd.title || pd.exerciseId}`, margin + 3, y + 5.5);
-        doc.text(`${Number(pd.score || 0).toFixed(2)} / ${Number(pd.weight || 25)}%`, pageW - margin - 3, y + 5.5, { align: 'right' });
+        doc.text(`${Number(pd.score || 0).toFixed(2)} / ${Number(pd.weight || 50)}%`, pageW - margin - 3, y + 5.5, { align: 'right' });
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(8);

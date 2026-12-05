@@ -2,6 +2,7 @@
 
 **Institución:** Centro Educativo Nonogasta *"Rosario Ocampo de Iribarren"* N° 406  
 **Orientación:** Secundario Técnico en Informática Profesional y Personal — Nonogasta, La Rioja  
+**Divisiones Habilitadas:** `1° DIV.` y `2° DIV.`  
 **Docente Responsable:** Tec. Sup. Guardia Sebastián Nicolás (*Técnico Superior en Sistemas y Redes Informáticas*)  
 **Producción Vercel:** https://proyectospersonales-integradores.vercel.app/  
 **Repositorio GitHub:** https://github.com/sguardia26/PROYECTOS_PERSONALES/tree/main/integradores
@@ -11,53 +12,31 @@
 ## Características Principales
 
 1. **Accesos Personalizados por Asignatura (4 materias):**
-   - **Educación Tecnológica I** (Temas 1 al 9 + Laboratorio PSeInt integrado)
-   - **Educación Tecnológica II** (Temas 1 al 7 + Laboratorio PSeInt integrado con Arreglos)
-   - **Tecnología de la Información y la Comunicación (TIC)** (Temas 1 al 9 + Laboratorio PSeInt integrado con Arreglos y Funciones)
-   - **Tecnología de Gestión** (Temas 1 al 7 + Laboratorio interactivo SQL y Modelado de Datos DER)
-2. **Evaluación 50% Teoría + 50% Práctica = 100% (Nota 10 — DIEZ):**
-   - Mínimo **20 preguntas teóricas** por asignatura (opción única, opción múltiple con varias respuestas correctas y preguntas a desarrollar).
-   - **Plataforma PSeInt propia integrada** (`C.E.N. PSeInt Studio`): editor con numeración de líneas, paleta de comandos rápidos PSeInt, consola interactiva de ejecución y evaluador automático por casos de prueba y estructuras.
-   - **Laboratorio SQL & DER interactivo** para Tecnología de Gestión con tablas en vivo y ejecución real de consultas `SELECT / WHERE / ORDER BY`.
-3. **Flujo Estudiantil y Constancia en `.PDF`:**
-   - Identificación obligatoria previa: **Apellido y Nombre**, **Año** y **División**.
-   - Temporizador estricto de **70 minutos** con envío automático al finalizar el tiempo.
-   - Emisión inmediata de **Constancia Oficial en `.PDF`** personalizada con los logotipos del C.E.N. N° 406 (`LOGO1.png` y `LOGO2.png`), desglose de puntajes, nota final (1–10), auditoría de ciberseguridad y código único de verificación.
+   - **Educación Tecnológica I:** 20 preguntas teóricas aleatorias (de 30) + **1 práctica aleatoria PSeInt (50%) con Estructura Secuencial** (banco de 6 consignas).
+   - **Educación Tecnológica II:** 20 preguntas teóricas aleatorias (de 30) + **1 práctica aleatoria PSeInt (50%) con Estructuras Selectivas (simple, doble y múltiple)** (banco de 6 consignas).
+   - **Tecnología de la Información y la Comunicación (TIC):** 20 preguntas teóricas aleatorias (de 30) + **1 práctica aleatoria PSeInt (50%) con Estructuras Repetitivas (`Para`, `Mientras` o `Repetir`)** (banco de 6 consignas).
+   - **Tecnología de Gestión:** 20 preguntas teóricas aleatorias (de 30) + **1 situación problema aleatoria (50%)** para construir en vivo el **Diagrama de Casos de Uso (UML — 25%)** y el **Diagrama Entidad-Relación DER para Base de Datos (25%)** con vista previa SVG en tiempo real.
+2. **Criterios de Evaluación Pedagógicos (50% Teoría + 50% Práctica = 100% / Nota 10 DIEZ):**
+   - **Aleatoriedad Total:** Cada estudiante recibe 20 preguntas teóricas seleccionadas aleatoriamente del banco de 30 (con orden y opciones barajadas) y 1 único ejercicio práctico aleatorio, evitando evaluaciones idénticas.
+   - **Pensamiento Crítico en Desarrollo:** Las preguntas abiertas se validan reconociendo la argumentación con palabras propias, sinónimos conceptuales y acercamiento a la definición técnica (siempre revisables por el docente).
+   - **Lógica Libre en PSeInt:** La corrección práctica respeta la manera de programar de cada estudiante (nombres de variables, `<-` o `=`, `Para`/`Mientras`/`Repetir`, `Si`/`Segun`) y suma puntos progresivos según el desarrollo lógico hacia el resultado final.
+3. **Flujo Estudiantil, Temporizador de 70 Minutos y Constancia `.PDF`:**
+   - Identificación previa obligatoria: **Apellido y Nombre**, **Año** y **División (`1° DIV.` / `2° DIV.`)**.
+   - Temporizador de **70 minutos** con envío automático al finalizar el tiempo.
+   - Emisión de **Constancia Oficial en `.PDF`** personalizada con ambos logotipos del C.E.N. N° 406.
 4. **Ciberseguridad Anti-Copia:**
-   - Activación de pantalla completa, bloqueo de copiar/pegar/cortar, clic derecho y atajos de herramientas de desarrollador.
-   - **Regla de 60 segundos:** al cambiar de pestaña o minimizar la ventana corre un contador estricto de 60 segundos basado en reloj real; si se supera el límite el examen queda automáticamente **INVALIDADO (Nota: 0)**.
-   - Bloqueo HTTP de acceso directo a `/data/*.json` y ocultamiento de respuestas/soluciones del lado del servidor.
-5. **Panel de Administrador Docente (CRUD Total):**
-   - Acceso autenticado con token firmado HMAC-SHA256 (`scrypt` + rate-limiting).
-   - Revisión detallada de cada entrega, calificación manual de preguntas a desarrollar, ejecución en vivo del código PSeInt del alumno, modificación/recalculación de notas, observaciones docentes, descarga de PDF individual y exportación CSV/JSON.
-   - **Agregar, Editar y Eliminar** registros de exámenes, preguntas teóricas, consignas prácticas y configuración de asignaturas/ciberseguridad.
-
----
-
-## Credenciales del Panel de Administrador
-
-- **Usuario:** `sguardia` (o `admin`)
-- **Contraseña inicial:** `CEN406#2026` *(se puede cambiar desde la pestaña "Asignaturas y Ciberseguridad" del Panel Administrador o mediante variables de entorno `ADMIN_USER`, `ADMIN_PASS` y `JWT_SECRET` en Vercel)*
+   - Pantalla completa obligatoria, bloqueo de copiar/pegar/cortar, clic derecho y DevTools.
+   - **Regla de 60 segundos:** al cambiar de pestaña o minimizar corre un contador estricto; superados los 60 segundos, el examen queda automáticamente **INVALIDADO (Nota: 0)**.
+   - Carpeta `data/*.json` aislada fuera de `public/` para impedir el acceso HTTP directo a claves o soluciones.
+5. **Panel de Administrador Docente (CRUD Completo):**
+   - Usuario: `sguardia` (o `admin`) · Contraseña inicial: `CEN406#2026`.
+   - Visualización y calificación de entregas, prueba en vivo de código PSeInt, visualización SVG de diagramas Casos de Uso + DER entregados, descarga PDF, exportación CSV/JSON y CRUD completo de entregas, preguntas, prácticas y configuración.
 
 ---
 
 ## Ejecución Local y Pruebas
 
-Requisitos: **Node.js 18+** (sin dependencias externas obligatorias).
-
 ```bash
-# Iniciar servidor local en http://localhost:3000
-npm start
-
-# Ejecutar suite completa de pruebas automatizadas
-npm test
+npm start   # Inicia en http://localhost:3000
+npm test    # Ejecuta la suite completa de pruebas automatizadas
 ```
-
-## Estructura del Proyecto
-
-- `index.html`, `css/styles.css`, `js/*.js` — Frontend institucional (HTML, CSS4, JavaScript)
-- `server.js` y `api/index.js` — Backend Node.js y API Serverless para Vercel
-- `lib/pseint-evaluator.js` y `lib/gestion-evaluator.js` — Intérprete PSeInt y motor SQL/DER
-- `lib/store.js` y `lib/auth.js` — Base de datos no relacional `.JSON` y seguridad HMAC/scrypt
-- `data/*.json` — Base de datos JSON (`config.json`, `subjects.json`, `questions.json`, `submissions.json`)
-- `assets/logos/` — Logotipos oficiales del C.E.N. N° 406

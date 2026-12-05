@@ -81,8 +81,8 @@
           <div class="subject-card-body">
             <p class="subject-desc">${escapeHtml(sub.description)}</p>
             <div class="subject-stats-row">
-              <span class="stat-pill">📝 ${sub.theoryCount || 20} Preguntas Teóricas (50%)</span>
-              <span class="stat-pill">💻 ${sub.practiceCount || 2} Prácticas (50%)</span>
+              <span class="stat-pill">📝 ${sub.theoryCount || 20} Preguntas Aleatorias (50%)</span>
+              <span class="stat-pill">💻 1 Práctica Aleatoria (50%)</span>
               <span class="stat-pill">⏱ ${sub.durationMinutes || 70} min</span>
             </div>
             <div class="subject-topics-preview">
@@ -196,12 +196,12 @@
     showView('viewExam');
 
     document.getElementById('hudSubjectName').textContent = sess.subject.name;
-    document.getElementById('hudStudentMeta').textContent = `${sess.student.fullName} · ${sess.student.year} "${sess.student.division}"`;
+    document.getElementById('hudStudentMeta').textContent = `${sess.student.fullName} · ${sess.student.year} · ${sess.student.division}`;
     document.getElementById('practiceTabTitle').textContent =
-      sess.subject.practiceType === 'gestion-sql'
-        ? 'Evaluación Práctica — SQL y Modelado DER (50%)'
+      sess.subject.practiceType === 'gestion-diagram' || sess.subject.practiceType === 'gestion-sql'
+        ? 'Evaluación Práctica — Casos de Uso y DER (50%)'
         : 'Evaluación Práctica — Plataforma PSeInt (50%)';
-    document.getElementById('practiceProgressBadge').textContent = `${(sess.practiceExercises || []).length} consignas prácticas`;
+    document.getElementById('practiceProgressBadge').textContent = '1 consigna aleatoria (50%)';
 
     renderTheoryQuestions();
     renderPracticeWorkspace();
@@ -320,12 +320,12 @@
   function renderPracticeWorkspace() {
     const container = document.getElementById('practiceWorkspaceContainer');
     const sess = state.examSession;
-    if (sess.subject.practiceType === 'gestion-sql') {
+    if (sess.subject.practiceType === 'gestion-diagram' || sess.subject.practiceType === 'gestion-sql') {
       global.GestionLabUI.renderGestionLab(
         container,
         sess.practiceExercises || [],
         state.practiceAnswers,
-        sess.sampleDb,
+        null,
         () => {}
       );
     } else {
@@ -492,7 +492,7 @@
             <span class="result-status-pill">${escapeHtml(sub.gradeLabel || sub.status)}</span>
             <h2 style="margin:0 0 6px">${escapeHtml(sub.subjectName)}</h2>
             <p style="margin:0;opacity:0.9">
-              <strong>${escapeHtml(sub.student?.fullName)}</strong> · ${escapeHtml(sub.student?.year)} "${escapeHtml(sub.student?.division)}" · Código: <code>${escapeHtml(sub.verificationCode)}</code>
+              <strong>${escapeHtml(sub.student?.fullName)}</strong> · ${escapeHtml(sub.student?.year)} · ${escapeHtml(sub.student?.division)} · Código: <code>${escapeHtml(sub.verificationCode)}</code>
             </p>
             ${isInvalid ? `<p style="margin:10px 0 0;color:#fecaca;font-weight:700">Motivo de invalidación: ${escapeHtml(sub.security?.invalidReason)}</p>` : ''}
             ${sub.autoSubmittedByTimeout ? `<p style="margin:8px 0 0;color:#fde68a;font-weight:600">⏱ Examen entregado automáticamente al finalizar los 70 minutos reglamentarios.</p>` : ''}
@@ -544,9 +544,9 @@
       </div>
 
       <div class="result-detail-card">
-        <h3>Nota sobre Preguntas de Desarrollo</h3>
+        <h3>Criterio de Pensamiento Crítico y Revisión Docente</h3>
         <p style="margin:0;font-size:0.9rem;color:#65524e">
-          Las preguntas de desarrollo recibieron una evaluación preliminar automática por conceptos clave. El docente <strong>Tec. Sup. Guardia Sebastián Nicolás</strong> puede revisar tus respuestas y tu código desde el Panel Administrador para confirmar o ajustar la calificación definitiva.
+          Las preguntas de desarrollo se evalúan reconociendo tu argumentación, pensamiento crítico y acercamiento a la definición técnica. En la práctica se valora tu desarrollo lógico hacia el resultado final. El docente <strong>Tec. Sup. Guardia Sebastián Nicolás</strong> puede revisar tus respuestas, código o diagramas desde el Panel Administrador.
         </p>
       </div>
     `;
