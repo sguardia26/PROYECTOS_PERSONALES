@@ -1,0 +1,34 @@
+{
+  "institution": {
+    "name": "Centro Educativo Nonogasta \"Rosario Ocampo de Iribarren\" N° 406",
+    "shortName": "C.E.N. N° 406",
+    "orientation": "Secundario Técnico en Informática Profesional y Personal",
+    "location": "Nonogasta, La Rioja, Argentina",
+    "logoDark": "assets/logos/LOGO1.png",
+    "logoLight": "assets/logos/LOGO2.png"
+  },
+  "teacher": {
+    "name": "Guardia Sebastián Nicolás",
+    "title": "Técnico Superior en Sistemas y Redes Informáticas",
+    "email": "sguardia@cen.edu.ar"
+  },
+  "exam": {
+    "durationMinutes": 70,
+    "theoryWeight": 50,
+    "practiceWeight": 50,
+    "passingPercentage": 60,
+    "maxGrade": 10,
+    "awayTimeoutSeconds": 60,
+    "academicYear": 2026
+  },
+  "security": {
+    "requireFullscreen": true,
+    "blockCopyPaste": true,
+    "blockContextMenu": true,
+    "blockDevTools": true,
+    "strictAwayTimeoutSeconds": 60
+  },
+  "admin": {
+    "username": "sguardia"
+  }
+}

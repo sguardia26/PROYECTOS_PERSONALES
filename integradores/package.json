@@ -1,0 +1,16 @@
+{
+  "name": "cen406-examenes-integradores",
+  "version": "1.0.0",
+  "description": "Plataforma de Exámenes Integradores - Centro Educativo Nonogasta 'Rosario Ocampo de Iribarren' N° 406",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node tests/test-suite.js"
+  },
+  "author": "Tec. Sup. Guardia Sebastián Nicolás",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

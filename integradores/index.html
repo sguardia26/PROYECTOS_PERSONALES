@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exámenes Integradores | C.E.N. N° 406 "Rosario Ocampo de Iribarren"</title>
+  <link rel="icon" type="image/png" href="assets/logos/LOGO1.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+  <!-- TOP INSTITUTIONAL NAVBAR -->
+  <header class="site-header" id="mainHeader">
+    <div class="container header-inner">
+      <div class="brand-group" id="brandHomeBtn" role="button" tabindex="0" title="Ir al inicio">
+        <img src="assets/logos/LOGO1.png" alt="Logo C.E.N. N° 406" class="header-logo" />
+        <div class="brand-text">
+          <span class="brand-kicker">C.E.N. N° 406 · NONOGASTA, LA RIOJA</span>
+          <strong class="brand-title">Plataforma de Exámenes Integradores</strong>
+        </div>
+      </div>
+      <nav class="header-actions">
+        <button type="button" class="btn-outline-gold" id="navHomeBtn">Inicio</button>
+        <button type="button" class="btn-gold" id="navAdminBtn">🔐 Panel Administrador</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- TOAST / SECURITY NOTIFICATION BANNER -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- SECURITY AWAY OVERLAY (60 SECONDS COUNTDOWN) -->
+  <div id="securityOverlay" class="security-overlay hidden" role="alertdialog" aria-modal="true">
+    <div class="security-modal">
+      <div class="sec-pulse-badge">⚠ ALERTA DE CIBERSEGURIDAD ANTI-COPIA</div>
+      <h2>¡Has salido de la ventana del examen!</h2>
+      <p id="secOverlayReason">Se detectó cambio de pestaña, minimización o pérdida de foco.</p>
+      <div class="sec-countdown-ring">
+        <span id="secCountdownNumber">60</span>
+        <small>segundos restantes</small>
+      </div>
+      <p class="sec-warning-copy">Si no regresas antes de que el contador llegue a <strong>0</strong>, tu evaluación quedará automáticamente <strong>INVALIDADA (Nota: 0)</strong>.</p>
+      <button type="button" class="btn-gold btn-lg" id="secReturnBtn">Regresar al Examen en Pantalla Completa</button>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION VIEWS -->
+  <main class="app-main">
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="viewHome" class="view-section">
+      <div class="hero-banner">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="hero-pill">CICLO LECTIVO 2026 · EVALUACIONES FINALES INTEGRADORAS</div>
+            <h1>Centro Educativo Nonogasta <span class="gold-accent">"Rosario Ocampo de Iribarren" N° 406</span></h1>
+            <p class="hero-subtitle">Secundario Técnico en Informática Profesional y Personal</p>
+            <div class="teacher-card-inline">
+              <div class="teacher-avatar">GS</div>
+              <div>
+                <div class="teacher-name">Docente: <strong>Guardia Sebastián Nicolás</strong></div>
+                <div class="teacher-role">Técnico Superior en Sistemas y Redes Informáticas</div>
+              </div>
+            </div>
+            <div class="hero-metrics">
+              <div class="metric-chip"><strong>70 min</strong><span>Duración máxima</span></div>
+              <div class="metric-chip"><strong>50% + 50%</strong><span>Teoría y Práctica</span></div>
+              <div class="metric-chip"><strong>100% = 10</strong><span>Escala final (DIEZ)</span></div>
+              <div class="metric-chip"><strong>60 seg</strong><span>Control anti-copia</span></div>
+            </div>
+          </div>
+          <div class="hero-emblems">
+            <div class="emblem-showcase">
+              <img src="assets/logos/LOGO1.png" alt="Escudo C.E.N. Oscuro" class="emblem-primary" />
+              <img src="assets/logos/LOGO2.png" alt="Escudo C.E.N. Dorado" class="emblem-secondary" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container subjects-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">ACCESOS PERSONALIZADOS POR ASIGNATURA</span>
+            <h2>Selecciona tu Asignatura para Rendir</h2>
+          </div>
+          <p class="section-desc">Cada evaluación consta de un mínimo de 20 preguntas teóricas (opción única, múltiple y desarrollo) más un laboratorio práctico integrado con calificación inmediata y constancia oficial en PDF.</p>
+        </div>
+
+        <div id="subjectsGrid" class="subjects-grid">
+          <div class="loading-box">Cargando asignaturas...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: STUDENT REGISTRATION ==================== -->
+    <section id="viewRegister" class="view-section hidden">
+      <div class="container register-layout">
+        <div class="register-info-card">
+          <button type="button" class="btn-back" id="regBackBtn">← Volver a Asignaturas</button>
+          <div class="reg-subject-badge" id="regSubjectCode">ET-I</div>
+          <h2 id="regSubjectName">Asignatura</h2>
+          <p id="regSubjectDesc" class="reg-desc"></p>
+
+          <div class="reg-specs-grid">
+            <div class="spec-item"><span>Duración</span><strong id="regDuration">70 minutos</strong></div>
+            <div class="spec-item"><span>Criterio</span><strong>50% Teoría / 50% Práctica</strong></div>
+            <div class="spec-item"><span>Laboratorio</span><strong id="regPracticeLabel">PSeInt</strong></div>
+            <div class="spec-item"><span>Nota Máxima</span><strong>100% = 10 (DIEZ)</strong></div>
+          </div>
+
+          <div class="syllabus-box">
+            <h4>Contenidos Evaluados</h4>
+            <ul id="regTopicsList" class="topics-list"></ul>
+          </div>
+        </div>
+
+        <div class="register-form-card">
+          <div class="form-card-header">
+            <img src="assets/logos/LOGO2.png" alt="Logo CEN" class="form-logo" />
+            <div>
+              <h3>Identificación del Estudiante</h3>
+              <p>Completa tus datos exactos para emitir tu constancia oficial en PDF.</p>
+            </div>
+          </div>
+
+          <form id="studentRegisterForm" class="styled-form">
+            <div class="form-group">
+              <label for="stuFullName">APELLIDO Y NOMBRE *</label>
+              <input type="text" id="stuFullName" required maxlength="120" placeholder="Ej: Pérez, Juan Ignacio" autocomplete="name" />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="stuYear">AÑO *</label>
+                <select id="stuYear" required>
+                  <option value="">Seleccionar Año...</option>
+                  <option value="1° Año">1° Año</option>
+                  <option value="2° Año">2° Año</option>
+                  <option value="3° Año">3° Año</option>
+                  <option value="4° Año">4° Año</option>
+                  <option value="5° Año">5° Año</option>
+                  <option value="6° Año">6° Año</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="stuDivision">DIVISIÓN *</label>
+                <select id="stuDivision" required>
+                  <option value="">Seleccionar...</option>
+                  <option value="A">División A</option>
+                  <option value="B">División B</option>
+                  <option value="C">División C</option>
+                  <option value="D">División D</option>
+                  <option value="Única">División Única</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group hidden" id="accessCodeGroup">
+              <label for="stuAccessCode">CÓDIGO DE ACCESO DOCENTE *</label>
+              <input type="password" id="stuAccessCode" placeholder="Solicita el código al docente" />
+            </div>
+
+            <div class="security-rules-box">
+              <h4>🛡 Protocolo de Ciberseguridad y Evaluación</h4>
+              <ul>
+                <li>Dispones de <strong id="ruleMinutes">70 minutos</strong>. Al agotarse el tiempo, el examen se entregará automáticamente.</li>
+                <li>Al comenzar se activará el modo <strong>Pantalla Completa</strong> y se bloqueará copiar, pegar, clic derecho y consola del navegador.</li>
+                <li><strong>Regla de 60 segundos:</strong> Si cambias de pestaña o minimizas la ventana tendrás como máximo <strong id="ruleAwaySec">60 segundos</strong> para regresar; de lo contrario el examen se dará por <strong>INVALIDADO</strong>.</li>
+              </ul>
+              <label class="accept-check">
+                <input type="checkbox" id="acceptRulesCheck" required />
+                <span>Comprendo y acepto las normas de evaluación y ciberseguridad académica.</span>
+              </label>
+            </div>
+
+            <div id="regErrorMsg" class="form-error hidden"></div>
+            <button type="submit" class="btn-primary-dark btn-block btn-lg" id="startExamBtn">
+              Iniciar Examen Integrador →
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ACTIVE EXAM ==================== -->
+    <section id="viewExam" class="view-section hidden">
+      <div class="exam-hud" id="examHud">
+        <div class="container exam-hud-inner">
+          <div class="hud-identity">
+            <img src="assets/logos/LOGO1.png" alt="Logo" class="hud-logo" />
+            <div>
+              <strong id="hudSubjectName">Asignatura</strong>
+              <span id="hudStudentMeta">Estudiante · Año · División</span>
+            </div>
+          </div>
+
+          <div class="hud-center">
+            <div class="timer-pill" id="examTimerPill" title="Tiempo restante">
+              <span>⏱</span>
+              <strong id="examTimerDisplay">70:00</strong>
+            </div>
+            <div class="sec-status-pill" id="hudSecurityBadge">
+              🛡 Seguro (0 salidas)
+            </div>
+            <button type="button" class="btn-hud-fs" id="hudFullscreenBtn" title="Activar pantalla completa">⛶ Pantalla completa</button>
+          </div>
+
+          <div class="hud-actions">
+            <button type="button" class="btn-finish-exam" id="finishExamBtn">✓ Finalizar y Entregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container exam-body">
+        <div class="exam-part-tabs">
+          <button type="button" class="part-tab active" id="tabTheoryBtn" data-part="theory">
+            <span class="part-num">PARTE I</span>
+            <strong>Evaluación Teórica (50%)</strong>
+            <span class="part-progress" id="theoryProgressBadge">0 / 20 respondidas</span>
+          </button>
+          <button type="button" class="part-tab" id="tabPracticeBtn" data-part="practice">
+            <span class="part-num">PARTE II</span>
+            <strong id="practiceTabTitle">Evaluación Práctica — PSeInt (50%)</strong>
+            <span class="part-progress" id="practiceProgressBadge">2 consignas prácticas</span>
+          </button>
+        </div>
+
+        <!-- THEORY PANEL -->
+        <div id="examTheoryPanel" class="exam-panel no-select-exam">
+          <div class="theory-navigator" id="theoryNavigator"></div>
+          <div id="theoryQuestionsList" class="questions-list"></div>
+          <div class="part-footer-cta">
+            <button type="button" class="btn-primary-dark" id="goToPracticeBtn">Continuar a Parte II: Evaluación Práctica (50%) →</button>
+          </div>
+        </div>
+
+        <!-- PRACTICE PANEL -->
+        <div id="examPracticePanel" class="exam-panel hidden">
+          <div id="practiceWorkspaceContainer"></div>
+          <div class="part-footer-cta between">
+            <button type="button" class="btn-outline-dark" id="backToTheoryBtn">← Volver a Parte I: Teoría</button>
+            <button type="button" class="btn-finish-exam btn-lg" id="finishExamBottomBtn">✓ Finalizar Examen y Ver Nota Final</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: FINAL RESULT & PDF ==================== -->
+    <section id="viewResult" class="view-section hidden">
+      <div class="container result-container" id="resultContent"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: ADMIN PANEL ==================== -->
+    <section id="viewAdmin" class="view-section hidden">
+      <div class="container admin-container" id="adminRoot"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="mainFooter">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logos/LOGO1.png" alt="Logo C.E.N." class="footer-logo" />
+        <div>
+          <strong>Centro Educativo Nonogasta "Rosario Ocampo de Iribarren" N° 406</strong>
+          <p>Secundario Técnico en Informática Profesional y Personal · Nonogasta, La Rioja</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>Desarrollado por Tec. Sup. Guardia Sebastián Nicolás</span>
+        <span>Plataforma de Exámenes Integradores · Node.js + JSON</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CORE SCRIPTS -->
+  <script src="lib/pseint-evaluator.js"></script>
+  <script src="lib/gestion-evaluator.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/security.js"></script>
+  <script src="js/pdf-generator.js"></script>
+  <script src="js/pseint-ui.js"></script>
+  <script src="js/gestion-ui.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

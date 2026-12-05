@@ -1,0 +1,1288 @@
+{
+  "theory": {
+    "et1": [
+      {
+        "id": "et1-q01",
+        "topic": "TEMA N°1 - EDUCACIÓN TECNOLÓGICA I",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Cuál es el objetivo principal de la Educación Tecnológica en la escuela secundaria técnica?",
+        "options": [
+          "Comprender, analizar y crear soluciones tecnológicas que respondan a necesidades reales de la sociedad.",
+          "Memorizar fechas históricas de inventos antiguos sin aplicar herramientas actuales.",
+          "Utilizar únicamente redes sociales para el entretenimiento personal.",
+          "Reemplazar el trabajo humano por máquinas sin análisis ético ni técnico."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et1-q02",
+        "topic": "TEMA N°1 - EDUCACIÓN TECNOLÓGICA I",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "Selecciona TODAS las afirmaciones que caracterizan a un producto tecnológico:",
+        "options": [
+          "Puede ser un bien tangible (como una computadora o un teléfono).",
+          "Puede ser un servicio o proceso (como el acceso a Internet o un sistema de turnos).",
+          "Siempre debe funcionar con electricidad para ser considerado tecnología.",
+          "Surge como respuesta a una necesidad o demanda humana."
+        ],
+        "correctAnswers": [0, 1, 3]
+      },
+      {
+        "id": "et1-q03",
+        "topic": "TEMA N°2 - CAMPUS VIRTUAL - GOOGLE",
+        "type": "single",
+        "points": 2.5,
+        "text": "En el Campus Virtual y el ecosistema de Google educativo, ¿para qué sirve principalmente la entrega de tareas en un aula virtual?",
+        "options": [
+          "Organizar actividades, enviar trabajos prácticos con fecha límite y recibir devoluciones del docente.",
+          "Instalar el sistema operativo Windows en las computadoras del laboratorio.",
+          "Aumentar la velocidad de la memoria RAM del dispositivo del estudiante.",
+          "Bloquear permanentemente el acceso a Google Drive."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et1-q04",
+        "topic": "TEMA N°2 - CAMPUS VIRTUAL - GOOGLE",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "¿Cuáles de las siguientes son buenas prácticas de seguridad y uso en el Campus Virtual y cuentas de Google?",
+        "options": [
+          "Cerrar sesión al terminar de trabajar en una computadora compartida del laboratorio.",
+          "Compartir la contraseña personal en el grupo de chat del curso.",
+          "Utilizar una contraseña segura combinando letras, números y símbolos.",
+          "Verificar el correo electrónico institucional y las notificaciones de las asignaturas."
+        ],
+        "correctAnswers": [0, 2, 3]
+      },
+      {
+        "id": "et1-q05",
+        "topic": "TEMA N°3 - GOOGLE DRIVE",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Qué tipo de servicio ofrece Google Drive?",
+        "options": [
+          "Almacenamiento en la nube con sincronización y trabajo colaborativo en tiempo real.",
+          "Un compilador exclusivo de código máquina para procesadores.",
+          "Un antivirus físico que se conecta por puerto USB.",
+          "Una red social pública para transmitir videojuegos."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et1-q06",
+        "topic": "TEMA N°3 - GOOGLE DRIVE",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "Al compartir un archivo o carpeta en Google Drive, ¿qué niveles de permiso se pueden asignar a otros usuarios?",
+        "options": [
+          "Lector (solo puede ver el archivo).",
+          "Comentarista (puede ver y agregar comentarios sin modificar el texto directamente).",
+          "Editor (puede modificar, organizar y realizar cambios en el archivo).",
+          "Compilador de kernel (puede formatear el disco del propietario)."
+        ],
+        "correctAnswers": [0, 1, 2]
+      },
+      {
+        "id": "et1-q07",
+        "topic": "TEMA N°4 - HERRAMIENTAS DE OFIMÁTICA",
+        "type": "single",
+        "points": 2.5,
+        "text": "En Documentos de Google (procesador de textos), ¿qué ventaja ofrece aplicar estilos de 'Título 1', 'Título 2' y 'Texto normal'?",
+        "options": [
+          "Permite estructurar el documento y generar automáticamente un índice o tabla de contenidos.",
+          "Convierte automáticamente el texto en una hoja de cálculo con fórmulas.",
+          "Reduce la resolución de todas las imágenes del documento.",
+          "Impide que el archivo se pueda exportar en formato PDF."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et1-q08",
+        "topic": "TEMA N°4 - HERRAMIENTAS DE OFIMÁTICA",
+        "type": "single",
+        "points": 2.5,
+        "text": "En Hojas de Cálculo de Google, ¿con qué símbolo debe comenzar obligatoriamente toda fórmula o función (por ejemplo, SUMA o PROMEDIO)?",
+        "options": [
+          "Con el signo igual (=)",
+          "Con el signo arroba (@)",
+          "Con el numeral (#)",
+          "Con comillas dobles (\")"
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et1-q09",
+        "topic": "TEMA N°4 - HERRAMIENTAS DE OFIMÁTICA",
+        "type": "single",
+        "points": 2.5,
+        "text": "En una Hoja de Cálculo, si las notas de un alumno están en las celdas B2, B3, B4 y B5, ¿cuál es la función correcta para calcular su promedio?",
+        "options": [
+          "=PROMEDIO(B2:B5)",
+          "=SUMA(B2-B5)",
+          "=CONTAR(B2;B5)",
+          "PROMEDIO[B2..B5]"
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et1-q10",
+        "topic": "TEMA N°4 - HERRAMIENTAS DE OFIMÁTICA",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "¿Cuáles son criterios recomendados para diseñar una buena Presentación de Google?",
+        "options": [
+          "Usar textos breves, claros y con tipografía legible de buen contraste.",
+          "Copiar párrafos enteros con letra muy pequeña para llenar toda la diapositiva.",
+          "Apoyar las ideas con imágenes, esquemas o gráficos pertinentes.",
+          "Mantener coherencia visual en colores y diseño a lo largo de las diapositivas."
+        ],
+        "correctAnswers": [0, 2, 3]
+      },
+      {
+        "id": "et1-q11",
+        "topic": "TEMA N°5 - PENSAMIENTO COMPUTACIONAL",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "¿Cuáles son los cuatro pilares fundamentales del Pensamiento Computacional?",
+        "options": [
+          "Descomposición (dividir un problema complejo en partes más pequeñas).",
+          "Reconocimiento de patrones (identificar similitudes y regularidades).",
+          "Abstracción (enfocarse en lo esencial descartando detalles irrelevantes).",
+          "Diseño de algoritmos (crear una secuencia ordenada de pasos para resolver el problema).",
+          "Memorización mecánica sin lógica."
+        ],
+        "correctAnswers": [0, 1, 2, 3]
+      },
+      {
+        "id": "et1-q12",
+        "topic": "TEMA N°6 - ALGORITMO INFORMÁTICO",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Cuál es la definición correcta de un algoritmo informático?",
+        "options": [
+          "Una secuencia finita, ordenada y precisa de instrucciones que resuelve un problema a partir de datos de entrada para obtener una salida.",
+          "Un conjunto infinito y desordenado de ideas aleatorias sin resultado definido.",
+          "Un cable de red utilizado para conectar dos computadoras.",
+          "Una imagen comprimida en formato PNG."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et1-q13",
+        "topic": "TEMA N°7 - DIAGRAMA DE FLUJO",
+        "type": "single",
+        "points": 2.5,
+        "text": "En un Diagrama de Flujo estándar, ¿qué figura geométrica se utiliza para representar una decisión o condición (Si / No)?",
+        "options": [
+          "El rombo",
+          "El óvalo",
+          "El rectángulo",
+          "El círculo pequeño"
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et1-q14",
+        "topic": "TEMA N°7 - DIAGRAMA DE FLUJO",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Qué representan el óvalo y el rectángulo en un Diagrama de Flujo?",
+        "options": [
+          "El óvalo representa Inicio/Fin y el rectángulo representa un Proceso u operación.",
+          "El óvalo representa una multiplicación y el rectángulo el fin del programa.",
+          "Ambos representan únicamente la impresión por pantalla.",
+          "El óvalo representa un bucle Para y el rectángulo un error."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et1-q15",
+        "topic": "TEMA N°8 - PSEUDOCÓDIGO",
+        "type": "single",
+        "points": 2.5,
+        "text": "En PSeInt, ¿qué instrucción se utiliza para solicitar un dato ingresado por teclado y guardarlo en una variable?",
+        "options": [
+          "Leer",
+          "Escribir",
+          "Definir",
+          "FinAlgoritmo"
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et1-q16",
+        "topic": "TEMA N°9 - PSEUDOCÓDIGO - ESTRUCTURAS DE CONTROL",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "¿Cuáles de las siguientes son estructuras de control repetitivas (bucles) en PSeInt?",
+        "options": [
+          "Para ... Hasta ... Hacer ... FinPara",
+          "Mientras ... Hacer ... FinMientras",
+          "Repetir ... Hasta Que ...",
+          "Definir ... Como Entero"
+        ],
+        "correctAnswers": [0, 1, 2]
+      },
+      {
+        "id": "et1-q17",
+        "topic": "TEMA N°5 - PENSAMIENTO COMPUTACIONAL",
+        "type": "open",
+        "points": 2.5,
+        "text": "Explica con tus palabras qué es el Pensamiento Computacional y da un ejemplo cotidiano donde apliques la descomposición.",
+        "keywords": ["problema", "descomposicion", "partes", "pasos", "algoritmo", "patron", "abstraccion", "solucion"],
+        "rubric": "Debe explicar que consiste en abordar problemas de forma lógica y estructurada (dividir en subproblemas) y brindar un ejemplo concreto."
+      },
+      {
+        "id": "et1-q18",
+        "topic": "TEMA N°6 y 7 - ALGORITMO Y DIAGRAMA DE FLUJO",
+        "type": "open",
+        "points": 2.5,
+        "text": "¿Cuál es la diferencia entre un algoritmo escrito en lenguaje natural, un diagrama de flujo y un pseudocódigo?",
+        "keywords": ["grafico", "simbolo", "flecha", "pseudocodigo", "codigo", "pasos", "programacion", "instrucciones"],
+        "rubric": "Debe distinguir la representación verbal/cotidiana, la representación gráfica con símbolos normalizados y la representación textual estructurada cercana a la programación."
+      },
+      {
+        "id": "et1-q19",
+        "topic": "TEMA N°8 - PSEUDOCÓDIGO",
+        "type": "open",
+        "points": 2.5,
+        "text": "¿Qué es una variable en pseudocódigo y por qué es importante definir su tipo de dato (Entero, Real, Caracter, Logico)?",
+        "keywords": ["memoria", "espacio", "valor", "dato", "entero", "real", "caracter", "logico", "almacenar", "cambiar"],
+        "rubric": "Debe indicar que una variable es un espacio en memoria que guarda un dato que puede variar durante la ejecución, y que el tipo define qué valores y operaciones admite."
+      },
+      {
+        "id": "et1-q20",
+        "topic": "TEMA N°9 - PSEUDOCÓDIGO - ESTRUCTURAS DE CONTROL",
+        "type": "open",
+        "points": 2.5,
+        "text": "Explica cuándo conviene utilizar una estructura condicional 'Si-Entonces-SiNo' y cuándo conviene utilizar un ciclo 'Para'.",
+        "keywords": ["condicion", "decision", "verdadero", "falso", "repetir", "veces", "conocido", "contador", "bucle"],
+        "rubric": "Debe diferenciar la toma de decisiones según una condición booleana (Si-Entonces-SiNo) de la repetición de instrucciones una cantidad conocida de veces (Para)."
+      }
+    ],
+    "et2": [
+      {
+        "id": "et2-q01",
+        "topic": "TEMA N°1 - EDUCACIÓN TECNOLÓGICA II",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Qué estudia principalmente la informática dentro de Educación Tecnológica II?",
+        "options": [
+          "El tratamiento automático y racional de la información mediante sistemas computacionales.",
+          "Únicamente la reparación mecánica de muebles escolares.",
+          "La producción agrícola tradicional sin uso de tecnología.",
+          "Solamente el dibujo artístico en papel."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et2-q02",
+        "topic": "TEMA N°2 - LA INFORMACIÓN",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Cuál es la diferencia fundamental entre DATO e INFORMACIÓN?",
+        "options": [
+          "El dato es un valor crudo o aislado sin contexto; la información es un conjunto de datos procesados y organizados con significado útil.",
+          "Son exactamente sinónimos y nunca tienen diferencia alguna.",
+          "La información siempre ocupa menos espacio que un dato.",
+          "El dato solo existe en formato impreso y la información solo en audio."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et2-q03",
+        "topic": "TEMA N°2 - LA INFORMACIÓN",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "¿Cuáles son las tres etapas básicas del procesamiento de la información en una computadora?",
+        "options": [
+          "Entrada (ingreso de datos).",
+          "Proceso (transformación y cálculo sobre los datos).",
+          "Salida (entrega de resultados/información al usuario).",
+          "Desconexión térmica aleatoria."
+        ],
+        "correctAnswers": [0, 1, 2]
+      },
+      {
+        "id": "et2-q04",
+        "topic": "TEMA N°3 - LA COMPUTADORA",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Cuál es la función principal de la CPU (Unidad Central de Procesamiento)?",
+        "options": [
+          "Interpretar y ejecutar instrucciones, realizar operaciones aritmético-lógicas y coordinar el funcionamiento del sistema.",
+          "Almacenar archivos de manera permanente incluso sin energía eléctrica.",
+          "Mostrar gráficos en la pantalla del monitor.",
+          "Suministrar corriente alterna desde el tomacorriente."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et2-q05",
+        "topic": "TEMA N°3 - LA COMPUTADORA",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "Selecciona los dispositivos que corresponden a PERIFÉRICOS DE ENTRADA:",
+        "options": [
+          "Teclado",
+          "Mouse (Ratón)",
+          "Micrófono y escáner",
+          "Impresora y parlantes"
+        ],
+        "correctAnswers": [0, 1, 2]
+      },
+      {
+        "id": "et2-q06",
+        "topic": "TEMA N°3 - LA COMPUTADORA",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Qué característica distingue a la memoria RAM respecto al disco rígido o SSD?",
+        "options": [
+          "La RAM es una memoria principal rápida y volátil (pierde sus datos al apagarse el equipo), mientras que el SSD/HDD conserva los datos de forma permanente.",
+          "La RAM guarda archivos para siempre aunque se desconecte la energía.",
+          "El SSD es más rápido que la caché interna de la CPU.",
+          "La RAM forma parte del software de aplicación."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et2-q07",
+        "topic": "TEMA N°3 - LA COMPUTADORA",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "¿Cuáles de los siguientes ejemplos corresponden a SOFTWARE DE SISTEMA?",
+        "options": [
+          "Sistema operativo Windows o Linux.",
+          "Controladores de dispositivos (drivers).",
+          "Un videojuego de carreras.",
+          "Firmware BIOS/UEFI."
+        ],
+        "correctAnswers": [0, 1, 3]
+      },
+      {
+        "id": "et2-q08",
+        "topic": "TEMA N°4 - PENSAMIENTO COMPUTACIONAL",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿En qué consiste la ABSTRACCIÓN dentro del Pensamiento Computacional?",
+        "options": [
+          "Seleccionar solo los datos y características relevantes del problema ignorando detalles innecesarios.",
+          "Agregar la mayor cantidad posible de detalles irrelevantes al código.",
+          "Eliminar todas las variables de un algoritmo.",
+          "Copiar un algoritmo sin entender cómo funciona."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et2-q09",
+        "topic": "TEMA N°5 - PSEUDOCÓDIGO",
+        "type": "single",
+        "points": 2.5,
+        "text": "En PSeInt, ¿qué tipo de dato debe usarse para almacenar el promedio de calificaciones de un alumno (por ejemplo, 8.75)?",
+        "options": [
+          "Real",
+          "Entero",
+          "Logico",
+          "Caracter"
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et2-q10",
+        "topic": "TEMA N°5 - PSEUDOCÓDIGO",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Qué resultado devuelve la operación `17 MOD 5` en PSeInt?",
+        "options": [
+          "2 (el resto de la división entera de 17 entre 5)",
+          "3 (el cociente entero)",
+          "3.4 (la división exacta)",
+          "85 (la multiplicación)"
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et2-q11",
+        "topic": "TEMA N°6 - PSEUDOCÓDIGO - ESTRUCTURAS DE CONTROL",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Cuál es la diferencia clave entre los bucles `Mientras` y `Repetir ... Hasta Que` en PSeInt?",
+        "options": [
+          "Mientras evalúa la condición al inicio (puede ejecutarse 0 veces); Repetir la evalúa al final (se ejecuta al menos 1 vez).",
+          "Mientras solo funciona con textos y Repetir solo con números.",
+          "Repetir nunca puede detenerse.",
+          "No existe ninguna diferencia entre ambos."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et2-q12",
+        "topic": "TEMA N°6 - PSEUDOCÓDIGO - ESTRUCTURAS DE CONTROL",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "¿Cuáles de las siguientes expresiones lógicas en PSeInt evalúan como VERDADERO si `a = 10` y `b = 4`?",
+        "options": [
+          "(a > 5) Y (b < 5)",
+          "(a = 10) O (b = 99)",
+          "NO (a < b)",
+          "(a < 2) Y (b = 4)"
+        ],
+        "correctAnswers": [0, 1, 2]
+      },
+      {
+        "id": "et2-q13",
+        "topic": "TEMA N°6 - PSEUDOCÓDIGO - ESTRUCTURAS DE CONTROL",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Qué estructura de control es más adecuada en PSeInt para implementar un menú con 5 opciones numeradas (1 al 5)?",
+        "options": [
+          "Segun ... Hacer ... De Otro Modo ... FinSegun",
+          "Definir ... Como Logico",
+          "Dimension",
+          "Escribir Sin Saltar"
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et2-q14",
+        "topic": "TEMA N°7 - PSEUDOCÓDIGO - ESTRUCTURAS DE DATOS",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Qué palabra clave se utiliza en PSeInt para declarar el tamaño de un arreglo (vector o matriz)?",
+        "options": [
+          "Dimension",
+          "ArregloNuevo",
+          "CrearLista",
+          "Memoria"
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et2-q15",
+        "topic": "TEMA N°7 - PSEUDOCÓDIGO - ESTRUCTURAS DE DATOS",
+        "type": "single",
+        "points": 2.5,
+        "text": "Si declaramos `Dimension notas[5]` en PSeInt (con índices desde 1 hasta 5), ¿cómo accedemos al tercer elemento del vector?",
+        "options": [
+          "notas[3]",
+          "notas(tercero)",
+          "3[notas]",
+          "Dimension[3]"
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "et2-q16",
+        "topic": "TEMA N°7 - PSEUDOCÓDIGO - ESTRUCTURAS DE DATOS",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "Selecciona TODAS las afirmaciones correctas sobre los arreglos (vectores y matrices) en PSeInt:",
+        "options": [
+          "Permiten almacenar múltiples valores del mismo tipo bajo un único nombre de variable.",
+          "Se recorren habitualmente utilizando ciclos `Para` con una variable índice.",
+          "Una matriz es un arreglo bidimensional que utiliza filas y columnas (ej. `tabla[i, j]`).",
+          "Un vector solo puede guardar un único valor a la vez."
+        ],
+        "correctAnswers": [0, 1, 2]
+      },
+      {
+        "id": "et2-q17",
+        "topic": "TEMA N°3 - LA COMPUTADORA",
+        "type": "open",
+        "points": 2.5,
+        "text": "Explica la diferencia entre Hardware y Software, mencionando al menos dos ejemplos de cada uno y cómo interactúan para que funcione la computadora.",
+        "keywords": ["hardware", "fisico", "tangible", "software", "programa", "intangible", "sistema", "cpu", "memoria"],
+        "rubric": "Debe definir hardware (componentes físicos tangibles) y software (programas/instrucciones intangibles), dar ejemplos y explicar su complementariedad."
+      },
+      {
+        "id": "et2-q18",
+        "topic": "TEMA N°6 - PSEUDOCÓDIGO - ESTRUCTURAS DE CONTROL",
+        "type": "open",
+        "points": 2.5,
+        "text": "¿Qué es un contador y qué es un acumulador en programación? Da un ejemplo en pseudocódigo de cada uno.",
+        "keywords": ["contador", "constante", "sumar", "acumulador", "variable", "incrementa", "total", "1"],
+        "rubric": "Debe distinguir que un contador incrementa/decrementa en un valor fijo (ej. c <- c + 1) mientras que un acumulador suma valores variables (ej. suma <- suma + nota)."
+      },
+      {
+        "id": "et2-q19",
+        "topic": "TEMA N°7 - PSEUDOCÓDIGO - ESTRUCTURAS DE DATOS",
+        "type": "open",
+        "points": 2.5,
+        "text": "¿Por qué conviene usar un arreglo (vector) en lugar de 30 variables individuales cuando necesitamos guardar las notas de 30 estudiantes?",
+        "keywords": ["vector", "arreglo", "indice", "para", "bucle", "recorrer", "eficiente", "codigo", "ordenar", "buscar"],
+        "rubric": "Debe explicar la facilidad de recorrido con ciclos, reducción de código, escalabilidad y posibilidad de buscar/promediar/ordenar datos."
+      },
+      {
+        "id": "et2-q20",
+        "topic": "TEMA N°7 - PSEUDOCÓDIGO - ESTRUCTURAS DE DATOS",
+        "type": "open",
+        "points": 2.5,
+        "text": "Describe los pasos lógicos necesarios para encontrar el número MAYOR almacenado dentro de un vector de N elementos.",
+        "keywords": ["mayor", "primero", "recorrer", "para", "comparar", "si", "actualizar", "posicion", "indice"],
+        "rubric": "Debe indicar: inicializar 'mayor' con el primer elemento del vector, recorrer desde el segundo hasta N, y si vector[i] > mayor entonces mayor <- vector[i]."
+      }
+    ],
+    "tic": [
+      {
+        "id": "tic-q01",
+        "topic": "TEMA N°1 - TECNOLOGÍA DE LA INFORMACIÓN Y LA COMUNICACIÓN",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Qué abarcan las TIC (Tecnologías de la Información y la Comunicación)?",
+        "options": [
+          "El conjunto de herramientas, redes, hardware y software que permiten crear, almacenar, procesar y transmitir información de forma digital.",
+          "Únicamente la televisión analógica por antena.",
+          "Solamente el correo postal en sobres de papel.",
+          "Exclusivamente los componentes mecánicos de un motor."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tic-q02",
+        "topic": "TEMA N°2 - LA INFORMACIÓN",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "¿Cuáles son atributos fundamentales de la información de calidad y de la seguridad de la información (tríada CIA)?",
+        "options": [
+          "Confidencialidad (acceso solo a personas autorizadas).",
+          "Integridad (los datos no han sido alterados indebidamente).",
+          "Disponibilidad (la información está accesible cuando se necesita).",
+          "Ambigüedad y pérdida frecuente de datos."
+        ],
+        "correctAnswers": [0, 1, 2]
+      },
+      {
+        "id": "tic-q03",
+        "topic": "TEMA N°3 - DIGITALIZACIÓN DE LA INFORMACIÓN",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Qué significa digitalizar la información?",
+        "options": [
+          "Convertir señales o contenidos analógicos (texto, imagen, audio, video) en una representación numérica binaria compuesta por bits (0 y 1).",
+          "Imprimir un archivo digital en una hoja de papel.",
+          "Guardar libros físicos en una biblioteca sin escanearlos.",
+          "Transmitir señales únicamente mediante ondas sonoras por el aire sin codificación."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tic-q04",
+        "topic": "TEMA N°3 - DIGITALIZACIÓN DE LA INFORMACIÓN",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Cuántos bits conforman 1 Byte y qué número decimal representa el binario `1010`?",
+        "options": [
+          "1 Byte = 8 bits, y el binario 1010 equivale a 10 en decimal.",
+          "1 Byte = 4 bits, y el binario 1010 equivale a 100 en decimal.",
+          "1 Byte = 16 bits, y el binario 1010 equivale a 12 en decimal.",
+          "1 Byte = 10 bits, y el binario 1010 equivale a 8 en decimal."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tic-q05",
+        "topic": "TEMA N°3 - DIGITALIZACIÓN DE LA INFORMACIÓN",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Qué estándar codifica caracteres de texto (letras, números, signos y emojis) a nivel internacional mediante códigos binarios?",
+        "options": [
+          "ASCII y su extensión universal Unicode (UTF-8).",
+          "JPEG y MP3.",
+          "HDMI y VGA.",
+          "TCP únicamente."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tic-q06",
+        "topic": "TEMA N°4 - HERRAMIENTAS PARA LA DIGITALIZACIÓN",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "Selecciona TODAS las herramientas o tecnologías utilizadas para digitalizar documentos, imágenes o sonido:",
+        "options": [
+          "Escáner óptico y reconocimiento óptico de caracteres (OCR).",
+          "Cámara digital y aplicaciones móviles de escaneo a PDF.",
+          "Micrófono conectado a un conversor analógico-digital (ADC).",
+          "Máquina de escribir mecánica sin conexión."
+        ],
+        "correctAnswers": [0, 1, 2]
+      },
+      {
+        "id": "tic-q07",
+        "topic": "TEMA N°5 - PENSAMIENTO COMPUTACIONAL, ALGORITMO Y DIAGRAMA DE FLUJO",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Qué propiedad exige que un algoritmo produzca siempre el mismo resultado ante los mismos datos de entrada sin ambigüedades?",
+        "options": [
+          "Precisión / Determinismo",
+          "Aleatoriedad infinita",
+          "Volatilidad",
+          "Redundancia visual"
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tic-q08",
+        "topic": "TEMA N°6 - PSEUDOCÓDIGO",
+        "type": "single",
+        "points": 2.5,
+        "text": "En PSeInt, ¿qué devuelve la función integrada `Longitud(\"Nonogasta\")`?",
+        "options": [
+          "9",
+          "8",
+          "10",
+          "\"Nonogasta\""
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tic-q09",
+        "topic": "TEMA N°7 - PSEUDOCÓDIGO - ESTRUCTURAS DE CONTROL",
+        "type": "single",
+        "points": 2.5,
+        "text": "En un ciclo `Para i <- 2 Hasta 10 Con Paso 2 Hacer`, ¿cuántas veces se ejecuta el cuerpo del ciclo?",
+        "options": [
+          "5 veces (i toma los valores 2, 4, 6, 8 y 10)",
+          "10 veces",
+          "4 veces",
+          "6 veces"
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tic-q10",
+        "topic": "TEMA N°7 - PSEUDOCÓDIGO - ESTRUCTURAS DE CONTROL",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "¿Cuáles de las siguientes situaciones pueden provocar un BUCLE INFINITO en un ciclo `Mientras`?",
+        "options": [
+          "Olvidar modificar dentro del ciclo la variable que participa en la condición.",
+          "Escribir una condición que siempre resulta Verdadera (por ejemplo, `Mientras 1 = 1`).",
+          "Modificar la variable en el sentido contrario al límite de salida.",
+          "Inicializar el contador en 1 e incrementarlo hasta alcanzar el límite."
+        ],
+        "correctAnswers": [0, 1, 2]
+      },
+      {
+        "id": "tic-q11",
+        "topic": "TEMA N°8 - PSEUDOCÓDIGO - ESTRUCTURAS DE DATOS",
+        "type": "single",
+        "points": 2.5,
+        "text": "Para recorrer todos los elementos de una matriz `M` de 3 filas y 4 columnas en PSeInt, ¿qué estructura de ciclos se necesita?",
+        "options": [
+          "Dos ciclos `Para` anidados (uno externo para filas de 1 a 3 y uno interno para columnas de 1 a 4).",
+          "Un único `Si-Entonces` sin ciclos.",
+          "Tres variables `Logico` sueltas.",
+          "Un solo `Leer M` sin índices."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tic-q12",
+        "topic": "TEMA N°8 - PSEUDOCÓDIGO - ESTRUCTURAS DE DATOS",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "¿Qué operaciones son típicas sobre arreglos/vectores en programación?",
+        "options": [
+          "Carga de datos (mediante lectura o asignación).",
+          "Recorrido y búsqueda secuencial de un elemento.",
+          "Cálculo de máximo, mínimo, suma y promedio.",
+          "Ordenamiento (como método burbuja o selección)."
+        ],
+        "correctAnswers": [0, 1, 2, 3]
+      },
+      {
+        "id": "tic-q13",
+        "topic": "TEMA N°9 - PSEUDOCÓDIGO - FUNCIONES",
+        "type": "single",
+        "points": 2.5,
+        "text": "En PSeInt, ¿cómo se define correctamente una Función que recibe dos números y devuelve su suma en la variable `res`?",
+        "options": [
+          "Funcion res <- Sumar(a, b) ... FinFuncion",
+          "Algoritmo res <- Sumar(a, b) ... FinAlgoritmo",
+          "Dimension Sumar(a, b) ... FinDimension",
+          "Escribir res <- Sumar(a, b)"
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tic-q14",
+        "topic": "TEMA N°9 - PSEUDOCÓDIGO - FUNCIONES",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Cuál es la diferencia entre pasar un parámetro POR VALOR y pasarlo POR REFERENCIA en una función/subproceso?",
+        "options": [
+          "Por valor se envía una copia (los cambios internos no afectan la variable original); por referencia se envía la dirección de la variable (los cambios sí la modifican).",
+          "Por valor solo sirve para textos y por referencia solo para enteros.",
+          "Por referencia impide usar la variable dentro de la función.",
+          "No hay ninguna diferencia práctica."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tic-q15",
+        "topic": "TEMA N°9 - PSEUDOCÓDIGO - FUNCIONES",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "¿Cuáles son las ventajas principales de programar utilizando Funciones / SubProcesos (programación modular)?",
+        "options": [
+          "Reutilización de código sin tener que repetir las mismas instrucciones.",
+          "Mayor claridad, organización y facilidad para encontrar y corregir errores.",
+          "Permite dividir un problema grande en módulos independientes más fáciles de resolver.",
+          "Hace que el programa sea imposible de leer o mantener."
+        ],
+        "correctAnswers": [0, 1, 2]
+      },
+      {
+        "id": "tic-q16",
+        "topic": "TEMA N°9 - PSEUDOCÓDIGO - FUNCIONES",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Qué es una variable LOCAL dentro de una función en PSeInt?",
+        "options": [
+          "Una variable declarada dentro de la función que solo existe y es accesible durante la ejecución de esa función.",
+          "Una variable guardada únicamente en un pendrive externo.",
+          "Una variable que se comparte automáticamente con todos los sitios de Internet.",
+          "Un error de sintaxis que impide ejecutar el programa."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tic-q17",
+        "topic": "TEMA N°3 y 4 - DIGITALIZACIÓN",
+        "type": "open",
+        "points": 2.5,
+        "text": "Explica qué ventajas trae digitalizar los documentos de una escuela técnica (por ejemplo legajos o exámenes) y qué tecnología OCR se puede usar para convertir imágenes escaneadas en texto editable.",
+        "keywords": ["digital", "ocr", "texto", "buscar", "espacio", "respaldo", "acceso", "rapido", "editable", "escanear"],
+        "rubric": "Debe mencionar ventajas (ahorro físico, búsqueda rápida, respaldo, preservación) y explicar el rol del OCR (Reconocimiento Óptico de Caracteres)."
+      },
+      {
+        "id": "tic-q18",
+        "topic": "TEMA N°3 - DIGITALIZACIÓN DE LA INFORMACIÓN",
+        "type": "open",
+        "points": 2.5,
+        "text": "Convierte el número decimal 25 al sistema binario mostrando los pasos (divisiones sucesivas por 2) e indica cuántos bits se utilizaron.",
+        "keywords": ["11001", "2", "resto", "division", "5", "bits", "binario"],
+        "rubric": "25 en binario es 11001 (5 bits). Debe mostrar o explicar las divisiones sucesivas por 2 tomando los restos de abajo hacia arriba."
+      },
+      {
+        "id": "tic-q19",
+        "topic": "TEMA N°8 - PSEUDOCÓDIGO - ESTRUCTURAS DE DATOS",
+        "type": "open",
+        "points": 2.5,
+        "text": "Explica cómo funciona una búsqueda secuencial dentro de un vector de N elementos y qué variable lógica (bandera) suele usarse para indicar si el valor fue encontrado.",
+        "keywords": ["recorrer", "elemento", "comparar", "bandera", "encontrado", "logico", "verdadero", "falso", "indice"],
+        "rubric": "Debe describir el recorrido elemento a elemento comparando con el buscado y el uso de una bandera booleana inicializada en Falso que cambia a Verdadero si coincide."
+      },
+      {
+        "id": "tic-q20",
+        "topic": "TEMA N°9 - PSEUDOCÓDIGO - FUNCIONES",
+        "type": "open",
+        "points": 2.5,
+        "text": "¿Cuál es la diferencia entre una Función (que retorna un valor) y un SubProceso/Procedimiento que no retorna valor? Da un ejemplo de cada uno.",
+        "keywords": ["retorna", "devuelve", "valor", "variable", "accion", "escribir", "subproceso", "funcion", "parametro"],
+        "rubric": "Debe distinguir que la función devuelve un resultado asignable a una variable/expresión (ej. calcular promedio) y el procedimiento ejecuta una acción sin retorno directo (ej. mostrar menú)."
+      }
+    ],
+    "tg": [
+      {
+        "id": "tg-q01",
+        "topic": "TEMA N°1 - TECNOLOGÍA DE GESTIÓN",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Cuál es el propósito central de la Tecnología de Gestión en una organización?",
+        "options": [
+          "Planificar, organizar, dirigir y controlar los recursos humanos, técnicos, financieros e informáticos para alcanzar objetivos de manera eficiente.",
+          "Armar únicamente placas madre en una fábrica.",
+          "Eliminar todos los procesos administrativos de la empresa.",
+          "Trabajar sin metas ni indicadores de desempeño."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tg-q02",
+        "topic": "TEMA N°2 - ORGANIZACIONES - AMBIENTE DE TRABAJO",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "¿Cuáles son elementos esenciales que componen toda organización?",
+        "options": [
+          "Personas (recursos humanos) con roles y responsabilidades.",
+          "Objetivos o metas comunes definidas.",
+          "Recursos materiales, tecnológicos y financieros.",
+          "Estructura organizativa y normas de funcionamiento."
+        ],
+        "correctAnswers": [0, 1, 2, 3]
+      },
+      {
+        "id": "tg-q03",
+        "topic": "TEMA N°2 - ORGANIZACIONES - AMBIENTE DE TRABAJO",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Qué representa un ORGANIGRAMA dentro de una organización?",
+        "options": [
+          "La representación gráfica de la estructura jerárquica, áreas funcionales y relaciones de autoridad/comunicación.",
+          "El código fuente de una base de datos.",
+          "El listado de contraseñas del servidor.",
+          "Un presupuesto mensual de electricidad."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tg-q04",
+        "topic": "TEMA N°3 - SISTEMAS",
+        "type": "single",
+        "points": 2.5,
+        "text": "Según la Teoría General de Sistemas, ¿qué es la RETROALIMENTACIÓN (feedback)?",
+        "options": [
+          "La información que retorna desde la salida hacia la entrada o control para ajustar, corregir y mejorar el funcionamiento del sistema.",
+          "El apagado definitivo de un sistema informático.",
+          "La copia de seguridad en un disco externo sin revisar errores.",
+          "La entrada inicial sin ningún procesamiento."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tg-q05",
+        "topic": "TEMA N°3 - SISTEMAS",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "¿Cuáles son los componentes fundamentales de un Sistema de Información?",
+        "options": [
+          "Entradas (datos capturados).",
+          "Procesamiento y almacenamiento.",
+          "Salidas (información/reportes útiles para la toma de decisiones).",
+          "Retroalimentación y control."
+        ],
+        "correctAnswers": [0, 1, 2, 3]
+      },
+      {
+        "id": "tg-q06",
+        "topic": "TEMA N°4 - DISEÑO GRÁFICO",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Cuál es la principal ventaja de una imagen VECTORIAL (SVG, AI) frente a una imagen de MAPA DE BITS (PNG, JPG)?",
+        "options": [
+          "Se puede escalar a cualquier tamaño sin perder nitidez ni pixelarse porque está definida por fórmulas matemáticas.",
+          "Siempre pesa más megabytes que una fotografía de alta resolución.",
+          "No permite usar colores sólidos.",
+          "Solo puede verse en monitores blanco y negro."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tg-q07",
+        "topic": "TEMA N°4 - DISEÑO GRÁFICO",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "¿Cuáles son principios clave del Diseño Gráfico aplicado a la identidad visual e interfaces?",
+        "options": [
+          "Contraste y jerarquía visual para guiar la lectura.",
+          "Alineación, equilibrio y espacio en blanco.",
+          "Coherencia cromática (paleta de colores acorde a la marca/institución) y tipografía legible.",
+          "Saturar toda la pantalla con 10 fuentes distintas y texto ilegible."
+        ],
+        "correctAnswers": [0, 1, 2]
+      },
+      {
+        "id": "tg-q08",
+        "topic": "TEMA N°5 - GESTIÓN DE PROYECTOS DE SOFTWARE",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Cuál es el orden lógico general de las etapas del ciclo de vida de un proyecto de software?",
+        "options": [
+          "Relevamiento/Análisis de requisitos → Diseño → Implementación/Desarrollo → Pruebas (Testing) → Despliegue y Mantenimiento.",
+          "Despliegue → Mantenimiento → Relevamiento → Diseño.",
+          "Pruebas → Codificación sin requisitos → Borrado.",
+          "Diseño gráfico únicamente, sin pruebas ni análisis."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tg-q09",
+        "topic": "TEMA N°5 - GESTIÓN DE PROYECTOS DE SOFTWARE",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "¿Qué características distinguen a las metodologías ÁGILES (como Scrum o Kanban) frente al modelo en Cascada tradicional?",
+        "options": [
+          "Entregas incrementales y frecuentes de software funcional (Sprints).",
+          "Adaptación rápida a cambios en los requisitos del cliente.",
+          "Comunicación continua del equipo y revisiones periódicas.",
+          "Prohibir cualquier cambio una vez iniciado el proyecto."
+        ],
+        "correctAnswers": [0, 1, 2]
+      },
+      {
+        "id": "tg-q10",
+        "topic": "TEMA N°5 - GESTIÓN DE PROYECTOS DE SOFTWARE",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Para qué se utiliza un Diagrama de Gantt en la gestión de proyectos?",
+        "options": [
+          "Planificar y visualizar el cronograma de tareas, duraciones, fechas de inicio/fin y dependencias a lo largo del tiempo.",
+          "Compilar código JavaScript en el navegador.",
+          "Crear consultas SQL de eliminación de tablas.",
+          "Editar fotografías digitales."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tg-q11",
+        "topic": "TEMA N°6 - MODELADO DE DATOS",
+        "type": "single",
+        "points": 2.5,
+        "text": "En un Diagrama Entidad-Relación (DER / MER), ¿qué representan una ENTIDAD y un ATRIBUTO?",
+        "options": [
+          "La entidad es un objeto o concepto del mundo real del cual guardamos datos (ej. Alumno) y los atributos son sus propiedades (ej. DNI, Nombre, Año).",
+          "La entidad es un cable de red y el atributo es el voltaje.",
+          "El atributo contiene muchas entidades dentro.",
+          "Ambos representan únicamente botones de la interfaz gráfica."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tg-q12",
+        "topic": "TEMA N°6 - MODELADO DE DATOS",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Qué es una CLAVE PRIMARIA (Primary Key - PK) en el modelado de datos?",
+        "options": [
+          "Un atributo (o conjunto de atributos) que identifica de forma ÚNICA e irrepetible a cada registro de una entidad y no puede ser nulo.",
+          "Un campo que puede repetirse libremente y quedar siempre vacío.",
+          "La contraseña del usuario administrador del sistema operativo.",
+          "El título de un informe impreso."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tg-q13",
+        "topic": "TEMA N°6 - MODELADO DE DATOS",
+        "type": "single",
+        "points": 2.5,
+        "text": "En una escuela, un Curso tiene muchos Alumnos, pero cada Alumno pertenece a un solo Curso. ¿Qué cardinalidad tiene la relación Curso → Alumno?",
+        "options": [
+          "Uno a Muchos (1:N)",
+          "Uno a Uno (1:1)",
+          "Muchos a Muchos (N:M)",
+          "Cero a Cero (0:0)"
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tg-q14",
+        "topic": "TEMA N°7 - BASE DE DATOS",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Qué función cumple una CLAVE FORÁNEA (Foreign Key - FK) en una base de datos relacional?",
+        "options": [
+          "Vincular registros de una tabla con la clave primaria de otra tabla, garantizando la integridad referencial.",
+          "Encriptar el monitor del usuario.",
+          "Borrar automáticamente toda la base de datos cada noche.",
+          "Reemplazar el nombre del servidor web."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tg-q15",
+        "topic": "TEMA N°7 - BASE DE DATOS",
+        "type": "multiple",
+        "points": 2.5,
+        "text": "¿Cuáles de las siguientes sentencias pertenecen al lenguaje SQL para manipular/consultar datos (DML)?",
+        "options": [
+          "SELECT (consultar registros)",
+          "INSERT (insertar nuevos registros)",
+          "UPDATE (actualizar registros existentes)",
+          "DELETE (eliminar registros)"
+        ],
+        "correctAnswers": [0, 1, 2, 3]
+      },
+      {
+        "id": "tg-q16",
+        "topic": "TEMA N°7 - BASE DE DATOS",
+        "type": "single",
+        "points": 2.5,
+        "text": "¿Cuál es una diferencia principal entre una base de datos RELACIONAL (SQL) y una NO RELACIONAL (NoSQL / documentos JSON)?",
+        "options": [
+          "La relacional organiza datos en tablas estructuradas con filas, columnas y relaciones PK/FK; la NoSQL almacena documentos flexibles (como JSON), clave-valor o grafos.",
+          "La NoSQL no puede guardar textos ni números.",
+          "La relacional no permite hacer consultas filtradas.",
+          "Ambas prohíben guardar más de 100 registros."
+        ],
+        "correctAnswers": [0]
+      },
+      {
+        "id": "tg-q17",
+        "topic": "TEMA N°2 y 3 - ORGANIZACIONES Y SISTEMAS",
+        "type": "open",
+        "points": 2.5,
+        "text": "Explica cómo influye un buen ambiente de trabajo (comunicación, ergonomía y organización) en la productividad de un equipo técnico de informática.",
+        "keywords": ["comunicacion", "equipo", "productividad", "clima", "ergonomia", "eficiencia", "roles", "motivacion", "colaboracion"],
+        "rubric": "Debe relacionar el ambiente laboral saludable, comunicación clara, roles definidos y condiciones adecuadas con mejor calidad y eficiencia del trabajo."
+      },
+      {
+        "id": "tg-q18",
+        "topic": "TEMA N°5 - GESTIÓN DE PROYECTOS DE SOFTWARE",
+        "type": "open",
+        "points": 2.5,
+        "text": "¿Por qué es fundamental la etapa de relevamiento y análisis de requisitos antes de empezar a programar un sistema?",
+        "keywords": ["requisitos", "necesidades", "cliente", "errores", "costos", "tiempo", "alcance", "diseno", "planificar"],
+        "rubric": "Debe explicar que define exactamente qué necesita el usuario, evita retrabajos costosos, establece el alcance real y guía el diseño y las pruebas."
+      },
+      {
+        "id": "tg-q19",
+        "topic": "TEMA N°6 - MODELADO DE DATOS",
+        "type": "open",
+        "points": 2.5,
+        "text": "Explica qué es la normalización en el diseño de bases de datos y qué problemas evita (por ejemplo redundancia o anomalías).",
+        "keywords": ["redundancia", "duplicar", "consistencia", "integridad", "tablas", "anomalias", "actualizar", "dependencia"],
+        "rubric": "Debe explicar que organizar los datos en tablas relacionadas elimina redundancia innecesaria y previene anomalías de inserción, actualización y borrado."
+      },
+      {
+        "id": "tg-q20",
+        "topic": "TEMA N°7 - BASE DE DATOS",
+        "type": "open",
+        "points": 2.5,
+        "text": "Explica la diferencia entre las cláusulas `WHERE` y `ORDER BY` en una consulta SQL `SELECT` y da un breve ejemplo.",
+        "keywords": ["where", "filtrar", "condicion", "order", "ordenar", "asc", "desc", "select", "from"],
+        "rubric": "Debe indicar que WHERE filtra filas según una condición y ORDER BY ordena el resultado de forma ascendente/descendente, con un ejemplo válido."
+      }
+    ]
+  },
+  "practice": {
+    "et1": [
+      {
+        "id": "et1-p1",
+        "title": "Práctica 1: Promedio y Condición de Aprobación",
+        "topic": "TEMA N°8 y N°9 - Pseudocódigo y Estructura Condicional (Si-Entonces-SiNo)",
+        "weight": 25,
+        "prompt": "Escribe un algoritmo en PSeInt que:\n1. Solicite (Leer) dos notas numéricas (nota1 y nota2).\n2. Calcule el promedio: promedio <- (nota1 + nota2) / 2.\n3. Muestre el promedio por pantalla.\n4. Usando Si-Entonces-SiNo: si el promedio es mayor o igual a 6, escriba \"APROBADO\"; de lo contrario escriba \"DESAPROBADO\".",
+        "starterCode": "Algoritmo EvaluarPromedio\n    Definir nota1, nota2, promedio Como Real;\n    \n    // Escribe aquí tu solución en PSeInt\n    \nFinAlgoritmo",
+        "requiredConstructs": ["definir", "leer", "escribir", "si", "sino"],
+        "testCases": [
+          {
+            "description": "Notas 8 y 6 → Promedio 7 y APROBADO",
+            "inputs": ["8", "6"],
+            "expectedContains": ["7", "APROBADO"]
+          },
+          {
+            "description": "Notas 4 y 5 → Promedio 4.5 y DESAPROBADO",
+            "inputs": ["4", "5"],
+            "expectedContains": ["4.5", "DESAPROBADO"]
+          },
+          {
+            "description": "Notas 6 y 6 → Promedio 6 y APROBADO (límite)",
+            "inputs": ["6", "6"],
+            "expectedContains": ["6", "APROBADO"]
+          }
+        ],
+        "solutionHint": "Algoritmo EvaluarPromedio\n    Definir nota1, nota2, promedio Como Real;\n    Leer nota1;\n    Leer nota2;\n    promedio <- (nota1 + nota2) / 2;\n    Escribir \"Promedio: \", promedio;\n    Si promedio >= 6 Entonces\n        Escribir \"APROBADO\";\n    SiNo\n        Escribir \"DESAPROBADO\";\n    FinSi\nFinAlgoritmo"
+      },
+      {
+        "id": "et1-p2",
+        "title": "Práctica 2: Acumulador con Estructura Repetitiva (Para)",
+        "topic": "TEMA N°9 - Pseudocódigo - Estructuras de Control Repetitivas",
+        "weight": 25,
+        "prompt": "Escribe un algoritmo en PSeInt que:\n1. Lea un número entero N (cantidad de números a sumar).\n2. Utilice una estructura repetitiva (Para o Mientras) para leer N números.\n3. Calcule y muestre por pantalla la SUMA TOTAL de esos N números.",
+        "starterCode": "Algoritmo SumaTotal\n    Definir n, i Como Entero;\n    Definir num, suma Como Real;\n    \n    // Escribe aquí tu solución usando Para o Mientras\n    \nFinAlgoritmo",
+        "requiredConstructs": ["definir", "leer", "escribir", "loop"],
+        "testCases": [
+          {
+            "description": "N=3 con valores 10, 20, 30 → Suma 60",
+            "inputs": ["3", "10", "20", "30"],
+            "expectedContains": ["60"]
+          },
+          {
+            "description": "N=4 con valores 5, 5, 5, 5 → Suma 20",
+            "inputs": ["4", "5", "5", "5", "5"],
+            "expectedContains": ["20"]
+          }
+        ],
+        "solutionHint": "Algoritmo SumaTotal\n    Definir n, i Como Entero;\n    Definir num, suma Como Real;\n    suma <- 0;\n    Leer n;\n    Para i <- 1 Hasta n Con Paso 1 Hacer\n        Leer num;\n        suma <- suma + num;\n    FinPara\n    Escribir \"Suma total: \", suma;\nFinAlgoritmo"
+      }
+    ],
+    "et2": [
+      {
+        "id": "et2-p1",
+        "title": "Práctica 1: Clasificación de Números Pares e Impares",
+        "topic": "TEMA N°6 - Pseudocódigo - Estructuras de Control Combinadas",
+        "weight": 25,
+        "prompt": "Escribe un algoritmo en PSeInt que:\n1. Lea 5 números enteros usando un ciclo (Para o Mientras).\n2. Cuente cuántos de esos números son PARES (usando MOD 2 = 0) y cuántos son IMPARES.\n3. Al finalizar, muestre la cantidad de pares (ej. \"Pares: X\") y la cantidad de impares (ej. \"Impares: Y\").",
+        "starterCode": "Algoritmo ContarParesImpares\n    Definir i, num, pares, impares Como Entero;\n    \n    // Escribe aquí tu solución\n    \nFinAlgoritmo",
+        "requiredConstructs": ["definir", "leer", "escribir", "si", "loop"],
+        "testCases": [
+          {
+            "description": "Entrada 2, 4, 7, 9, 10 → 3 pares y 2 impares",
+            "inputs": ["2", "4", "7", "9", "10"],
+            "expectedContains": ["3", "2"]
+          },
+          {
+            "description": "Entrada 1, 3, 5, 8, 12 → 2 pares y 3 impares",
+            "inputs": ["1", "3", "5", "8", "12"],
+            "expectedContains": ["2", "3"]
+          }
+        ],
+        "solutionHint": "Algoritmo ContarParesImpares\n    Definir i, num, pares, impares Como Entero;\n    pares <- 0;\n    impares <- 0;\n    Para i <- 1 Hasta 5 Con Paso 1 Hacer\n        Leer num;\n        Si num MOD 2 = 0 Entonces\n            pares <- pares + 1;\n        SiNo\n            impares <- impares + 1;\n        FinSi\n    FinPara\n    Escribir \"Pares: \", pares;\n    Escribir \"Impares: \", impares;\nFinAlgoritmo"
+      },
+      {
+        "id": "et2-p2",
+        "title": "Práctica 2: Vector de Notas — Mayor y Promedio",
+        "topic": "TEMA N°7 - Pseudocódigo - Estructuras de Datos (Arreglos / Dimension)",
+        "weight": 25,
+        "prompt": "Escribe un algoritmo en PSeInt que:\n1. Declare un arreglo (vector) de 5 posiciones usando `Dimension notas[5]`.\n2. Cargue las 5 notas en el vector mediante un ciclo `Para`.\n3. Recorra el vector para calcular el PROMEDIO y encontrar la nota MAYOR.\n4. Muestre por pantalla ambos resultados (el mayor y el promedio).",
+        "starterCode": "Algoritmo VectorNotas\n    Definir i Como Entero;\n    Definir notas, suma, promedio, mayor Como Real;\n    Dimension notas[5];\n    \n    // Carga el vector y calcula mayor y promedio\n    \nFinAlgoritmo",
+        "requiredConstructs": ["dimension", "leer", "escribir", "si", "loop"],
+        "testCases": [
+          {
+            "description": "Notas 6, 8, 10, 7, 9 → Mayor 10 y Promedio 8",
+            "inputs": ["6", "8", "10", "7", "9"],
+            "expectedContains": ["10", "8"]
+          },
+          {
+            "description": "Notas 4, 5, 9, 6, 6 → Mayor 9 y Promedio 6",
+            "inputs": ["4", "5", "9", "6", "6"],
+            "expectedContains": ["9", "6"]
+          }
+        ],
+        "solutionHint": "Algoritmo VectorNotas\n    Definir i Como Entero;\n    Definir notas, suma, promedio, mayor Como Real;\n    Dimension notas[5];\n    suma <- 0;\n    Para i <- 1 Hasta 5 Con Paso 1 Hacer\n        Leer notas[i];\n        suma <- suma + notas[i];\n    FinPara\n    mayor <- notas[1];\n    Para i <- 2 Hasta 5 Con Paso 1 Hacer\n        Si notas[i] > mayor Entonces\n            mayor <- notas[i];\n        FinSi\n    FinPara\n    promedio <- suma / 5;\n    Escribir \"Mayor: \", mayor;\n    Escribir \"Promedio: \", promedio;\nFinAlgoritmo"
+      }
+    ],
+    "tic": [
+      {
+        "id": "tic-p1",
+        "title": "Práctica 1: Búsqueda Secuencial en un Vector",
+        "topic": "TEMA N°8 - Pseudocódigo - Estructuras de Datos (Arreglos)",
+        "weight": 25,
+        "prompt": "Escribe un algoritmo en PSeInt que:\n1. Declare un vector de 5 números enteros usando `Dimension datos[5]`.\n2. Lea los 5 números del vector con un ciclo `Para`.\n3. Luego lea un número entero `buscado`.\n4. Busque `buscado` en el vector: si está presente escriba \"ENCONTRADO\"; si no está presente escriba \"NO ENCONTRADO\".",
+        "starterCode": "Algoritmo BuscarEnVector\n    Definir datos, i, buscado Como Entero;\n    Definir encontrado Como Logico;\n    Dimension datos[5];\n    \n    // Escribe aquí la carga y búsqueda secuencial\n    \nFinAlgoritmo",
+        "requiredConstructs": ["dimension", "leer", "escribir", "si", "loop"],
+        "testCases": [
+          {
+            "description": "Vector [10, 20, 30, 40, 50], buscar 30 → ENCONTRADO",
+            "inputs": ["10", "20", "30", "40", "50", "30"],
+            "expectedContains": ["ENCONTRADO"],
+            "expectedNotContains": ["NO ENCONTRADO"]
+          },
+          {
+            "description": "Vector [10, 20, 30, 40, 50], buscar 99 → NO ENCONTRADO",
+            "inputs": ["10", "20", "30", "40", "50", "99"],
+            "expectedContains": ["NO ENCONTRADO"]
+          }
+        ],
+        "solutionHint": "Algoritmo BuscarEnVector\n    Definir datos, i, buscado Como Entero;\n    Definir encontrado Como Logico;\n    Dimension datos[5];\n    Para i <- 1 Hasta 5 Con Paso 1 Hacer\n        Leer datos[i];\n    FinPara\n    Leer buscado;\n    encontrado <- Falso;\n    Para i <- 1 Hasta 5 Con Paso 1 Hacer\n        Si datos[i] = buscado Entonces\n            encontrado <- Verdadero;\n        FinSi\n    FinPara\n    Si encontrado Entonces\n        Escribir \"ENCONTRADO\";\n    SiNo\n        Escribir \"NO ENCONTRADO\";\n    FinSi\nFinAlgoritmo"
+      },
+      {
+        "id": "tic-p2",
+        "title": "Práctica 2: Programación Modular con Funciones",
+        "topic": "TEMA N°9 - Pseudocódigo - Funciones / SubProcesos",
+        "weight": 25,
+        "prompt": "Escribe un algoritmo en PSeInt que utilice una `Funcion`:\n1. Define una función `Funcion area <- CalcularArea(base, altura)` que calcule y retorne el área de un rectángulo (`base * altura`).\n2. En el `Algoritmo` principal, lee `b` y `h`, invoca a `CalcularArea(b, h)` y muestra el resultado por pantalla.",
+        "starterCode": "Funcion area <- CalcularArea(base, altura)\n    // Calcula y retorna el área\nFinFuncion\n\nAlgoritmo PrincipalArea\n    Definir b, h, resultado Como Real;\n    \n    // Lee base y altura, llama a la función y muestra resultado\n    \nFinAlgoritmo",
+        "requiredConstructs": ["funcion", "leer", "escribir"],
+        "testCases": [
+          {
+            "description": "Base 8 y Altura 5 → Área 40",
+            "inputs": ["8", "5"],
+            "expectedContains": ["40"]
+          },
+          {
+            "description": "Base 12 y Altura 3 → Área 36",
+            "inputs": ["12", "3"],
+            "expectedContains": ["36"]
+          }
+        ],
+        "solutionHint": "Funcion area <- CalcularArea(base, altura)\n    Definir area Como Real;\n    area <- base * altura;\nFinFuncion\n\nAlgoritmo PrincipalArea\n    Definir b, h, resultado Como Real;\n    Leer b;\n    Leer h;\n    resultado <- CalcularArea(b, h);\n    Escribir \"Area: \", resultado;\nFinAlgoritmo"
+      }
+    ],
+    "tg": [
+      {
+        "id": "tg-p1",
+        "type": "sql",
+        "title": "Práctica 1: Laboratorio de Consultas SQL sobre Base de Datos Escolar",
+        "topic": "TEMA N°7 - Base de Datos (Consultas SELECT, WHERE, ORDER BY)",
+        "weight": 25,
+        "prompt": "Utiliza la consola SQL interactiva sobre la tabla `alumnos` (columnas: `id_alumno`, `apellido`, `nombre`, `anio`, `division`, `promedio`) y resuelve las 3 consultas solicitadas.",
+        "tasks": [
+          {
+            "id": "sql-1",
+            "label": "Consulta A (8 pts): Obtener todos los datos de los alumnos cuyo `promedio` sea mayor o igual a 8.",
+            "starter": "SELECT * FROM alumnos WHERE ...",
+            "expectedRowsCount": 4,
+            "requiredTokens": ["select", "from", "alumnos", "where", "promedio", "8"],
+            "solution": "SELECT * FROM alumnos WHERE promedio >= 8;"
+          },
+          {
+            "id": "sql-2",
+            "label": "Consulta B (8 pts): Mostrar `apellido`, `nombre` y `promedio` de los alumnos de `division = 'A'` ordenados por `promedio` descendente (DESC).",
+            "starter": "SELECT apellido, nombre, promedio FROM alumnos ...",
+            "expectedRowsCount": 3,
+            "requiredTokens": ["select", "apellido", "nombre", "promedio", "from", "alumnos", "where", "division", "order", "by", "desc"],
+            "solution": "SELECT apellido, nombre, promedio FROM alumnos WHERE division = 'A' ORDER BY promedio DESC;"
+          },
+          {
+            "id": "sql-3",
+            "label": "Consulta C (9 pts): Mostrar los proyectos de la tabla `proyectos` cuyo `estado` sea `'En curso'`.",
+            "starter": "SELECT * FROM proyectos ...",
+            "expectedRowsCount": 2,
+            "requiredTokens": ["select", "from", "proyectos", "where", "estado"],
+            "solution": "SELECT * FROM proyectos WHERE estado = 'En curso';"
+          }
+        ]
+      },
+      {
+        "id": "tg-p2",
+        "type": "der",
+        "title": "Práctica 2: Modelado de Datos (DER) y Gestión de Proyecto de Software",
+        "topic": "TEMA N°5 y N°6 - Gestión de Proyectos y Modelado Entidad-Relación",
+        "weight": 25,
+        "prompt": "El C.E.N. N° 406 necesita un Sistema de Gestión de Biblioteca Escolar donde los Alumnos retiran Libros en Préstamo. Completa el diseño del Modelo Entidad-Relación (DER) y el plan de gestión.",
+        "items": [
+          {
+            "id": "der-1",
+            "label": "¿Cuál sería la Clave Primaria (PK) más adecuada para la entidad `ALUMNO`?",
+            "options": ["dni_alumno", "color_favorito", "nombre_pila", "edad"],
+            "correct": 0,
+            "points": 4
+          },
+          {
+            "id": "der-2",
+            "label": "¿Cuál sería la Clave Primaria (PK) más adecuada para la entidad `LIBRO`?",
+            "options": ["cantidad_paginas", "isbn_o_codigo_libro", "editorial", "anio_publicacion"],
+            "correct": 1,
+            "points": 4
+          },
+          {
+            "id": "der-3",
+            "label": "En la tabla intermedia `PRESTAMO`, ¿qué campos actúan como Claves Foráneas (FK)?",
+            "options": [
+              "fecha_devolucion y observaciones",
+              "dni_alumno (FK hacia ALUMNO) e isbn_o_codigo_libro (FK hacia LIBRO)",
+              "titulo_libro y apellido_alumno únicamente",
+              "No requiere ninguna clave foránea"
+            ],
+            "correct": 1,
+            "points": 5
+          },
+          {
+            "id": "der-4",
+            "label": "Un Alumno puede solicitar varios Préstamos a lo largo del año, y cada Préstamo corresponde a un solo Alumno. ¿Qué cardinalidad tiene la relación ALUMNO → PRESTAMO?",
+            "options": ["1:1 (Uno a Uno)", "1:N (Uno a Muchos)", "N:M (Muchos a Muchos)", "Sin relación"],
+            "correct": 1,
+            "points": 4
+          },
+          {
+            "id": "der-5",
+            "label": "Si el equipo decide trabajar con la metodología ágil Scrum entregando módulos funcionales cada 2 semanas, ¿cómo se denomina cada iteración?",
+            "options": ["Diagrama de flujo", "Sprint", "Clave foránea", "Normalización"],
+            "correct": 1,
+            "points": 4
+          }
+        ],
+        "casePrompt": "Caso de Diseño (4 pts): Describe brevemente qué 3 atributos adicionales incluirías en la entidad `PRESTAMO` y qué etapa del ciclo de vida del software usarías para verificar que no se pueda prestar un libro que no tiene stock.",
+        "caseKeywords": ["fecha", "prestamo", "devolucion", "estado", "prueba", "testing", "validacion", "stock", "control"],
+        "casePoints": 4
+      }
+    ]
+  }
+}
